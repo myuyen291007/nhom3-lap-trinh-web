@@ -10,8 +10,12 @@
     <div class="card shadow-sm">
         <div class="card-body p-4">
             <h3 class="text-center mb-4">Đăng nhập</h3>
-            <?php if (!empty($error)): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
-            <?php if (!empty($success)): ?><div class="alert alert-success"><?= e($success) ?></div><?php endif; ?>
+            <?php if (!empty($error)): ?>
+                <div class="alert alert-danger"><?= e($error) ?></div>
+            <?php endif; ?>
+            <?php if (!empty($success)): ?>
+                <div class="alert alert-success"><?= e($success) ?></div>
+            <?php endif; ?>
             <form method="POST" action="/DuAnNhom3/public/login">
                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 <div class="mb-3">
