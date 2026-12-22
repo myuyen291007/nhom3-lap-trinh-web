@@ -5,7 +5,7 @@ Hướng dẫn chạy dự án trên Local (XAMPP)
    ```bash
    git clone [https://github.com/myuyen291007/nhom3-lap-trinh-web.git]
 # Phân công thành viên & Tiến độ thực hiện
-- TV1 (Nguyễn Mỹ Uyên) - [Tên của em] (myuyen291007): Dựng khung MVC, CSDL, Xác thực (Auth), Bảo mật CSRF/XSS và Quản lý tài khoản. Các file đã hoàn thiện: database/schema.sql, config/database.php, app/core/*, AuthController.php, UserController.php, UserModel.php, app/Views/auth/*, app/Views/admin/users/*.
+- TV1 [Nguyễn Mỹ Uyên - Trưởng nhóm] (myuyen291007): Dựng khung MVC, CSDL, Xác thực (Auth), Bảo mật CSRF/XSS và Quản lý tài khoản. Các file đã hoàn thiện: database/schema.sql, config/database.php, app/core/*, AuthController.php, UserController.php, UserModel.php, app/Views/auth/*, app/Views/admin/users/*.
 ## Ảnh minh chứng hoạt động
 1. Form đăng nhập (/login)
 ![Form đăng nhập](docs/screenshots/form_login.png)
