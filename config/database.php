@@ -2,7 +2,7 @@
 $host = 'localhost';
 $dbname = 'nhom3_news';
 $username = 'root';
-$password = 'myuyen291007'; 
+$password = ''; 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
