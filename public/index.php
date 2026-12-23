@@ -50,4 +50,14 @@ $router->get('/posts/edit', ['PostController', 'edit']);
 $router->post('/posts/edit', ['PostController', 'edit']);
 $router->post('/posts/delete', ['PostController', 'delete']);
 
+require_once __DIR__ . '/../app/Models/CommentModel.php';
+require_once __DIR__ . '/../app/Controllers/ModerationController.php';
+$db = isset($pdo) ? $pdo : (class_exists('Database') ? Database::getConnection() : null);
+$commentModel = new CommentModel($db);
+$moderationController = new ModerationController($commentModel);
+
+$router->get('/admin/comments',          fn() => $moderationController->index());
+$router->post('/comments/store',         fn() => $moderationController->store());
+$router->post('/admin/comments/status',  fn() => $moderationController->updateStatus());
+$router->post('/admin/comments/delete',  fn() => $moderationController->delete());
 $router->dispatch();
