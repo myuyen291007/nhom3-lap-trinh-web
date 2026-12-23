@@ -47,7 +47,7 @@ class TagController {
         }
 
         $this->tagModel->create($name, $slug);
-        header('Location: /DuAnNhom3/public/admin/tags');
+        header('Location: /nhom3-lap-trinh-web/public/admin/tags');
         exit;
     }
 
@@ -85,7 +85,7 @@ class TagController {
         }
 
         $this->tagModel->update($id, $name, $slug);
-        header('Location: /DuAnNhom3/public/admin/tags');
+        header('Location: /nhom3-lap-trinh-web/public/admin/tags');
         exit;
     }
 
@@ -97,7 +97,7 @@ class TagController {
         if ($id > 0) {
             $this->tagModel->delete($id);
         }
-        header('Location: /DuAnNhom3/public/admin/tags');
+        header('Location: /nhom3-lap-trinh-web/public/admin/tags');
         exit;
     }
 }

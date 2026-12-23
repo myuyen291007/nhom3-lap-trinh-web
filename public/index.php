@@ -14,14 +14,14 @@ $router->get('/', function() {
     if (Auth::check()) {
         $u = Auth::user();
         echo "<p>Xin chào, <b>" . e($u['full_name']) . "</b> (Quyền: " . e($u['role']) . ")</p>";
-        echo "<a href='/DuAnNhom3/public/profile'>Thông tin cá nhân</a> | ";
-        echo "<a href='/DuAnNhom3/public/posts'>Quản lý bài viết</a> | ";
+        echo "<a href='/nhom3-lap-trinh-web/public/profile'>Thông tin cá nhân</a> | ";
+        echo "<a href='/nhom3-lap-trinh-web/public/posts'>Quản lý bài viết</a> | ";
         if ($u['role'] === 'admin') {
-            echo "<a href='/DuAnNhom3/public/admin/users'>Quản lý tài khoản</a> | ";
+            echo "<a href='/nhom3-lap-trinh-web/public/admin/users'>Quản lý tài khoản</a> | ";
         }
-        echo "<a href='/DuAnNhom3/public/logout'>Đăng xuất</a>";
+        echo "<a href='/nhom3-lap-trinh-web/public/logout'>Đăng xuất</a>";
     } else {
-        echo "<a href='/DuAnNhom3/public/login'>Đăng nhập</a> | <a href='/DuAnNhom3/public/register'>Đăng ký</a>";
+        echo "<a href='/nhom3-lap-trinh-web/public/login'>Đăng nhập</a> | <a href='/nhom3-lap-trinh-web/public/register'>Đăng ký</a>";
     }
 });
 
