@@ -12,7 +12,7 @@
             <h3 class="mb-3">Cập nhật thông tin cá nhân</h3>
             <?php if (!empty($error)): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
             <?php if (!empty($success)): ?><div class="alert alert-success"><?= e($success) ?></div><?php endif; ?>
-            <form method="POST" action="/DuAnNhom3/public/profile">
+            <form method="POST" action="/nhom3-lap-trinh-web/public/profile">
                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 <div class="mb-3">
                     <label class="form-label">Tên đăng nhập (không đổi)</label>
@@ -31,7 +31,7 @@
                     <input type="password" name="new_password" class="form-control">
                 </div>
                 <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
-                <a href="/DuAnNhom3/public/" class="btn btn-secondary">Quay lại</a>
+                <a href="/nhom3-lap-trinh-web/public/" class="btn btn-secondary">Quay lại</a>
             </form>
         </div>
     </div>
