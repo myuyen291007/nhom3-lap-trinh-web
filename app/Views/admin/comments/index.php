@@ -9,13 +9,13 @@
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3>Kiểm duyệt bình luận (TV4)</h3>
-        <a href="/DuAnNhom3/public/" class="btn btn-secondary btn-sm">Trang chủ</a>
+        <a href="/nhom3-lap-trinh-web/public/" class="btn btn-secondary btn-sm">Trang chủ</a>
     </div>
 
     <div class="card shadow-sm mb-4">
         <div class="card-body">
             <h5 class="card-title mb-3">Gửi bình luận</h5>
-            <form method="POST" action="/DuAnNhom3/public/comments/store" class="row g-2">
+            <form method="POST" action="/nhom3-lap-trinh-web/public/comments/store" class="row g-2">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                 <div class="col-md-2">
                     <input type="number" name="article_id" class="form-control" placeholder="ID bài viết" required>
@@ -49,7 +49,7 @@
                         <td><?= htmlspecialchars($article['title'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars($article['status'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td>
-                            <form method="POST" action="/DuAnNhom3/public/admin/articles/moderate" class="d-flex gap-1 flex-wrap">
+                            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/articles/moderate" class="d-flex gap-1 flex-wrap">
                                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                                 <input type="hidden" name="article_id" value="<?= (int)$article['id'] ?>">
                                 <button name="action" value="approve" class="btn btn-success btn-sm">Duyệt</button>
@@ -98,19 +98,19 @@
                             <?php endif; ?>
                         </td>
                         <td>
-                            <form method="POST" action="/DuAnNhom3/public/admin/comments/status" class="d-inline">
+                            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/status" class="d-inline">
                                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                                 <input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
                                 <input type="hidden" name="status" value="approved">
                                 <button class="btn btn-success btn-sm">Duyệt</button>
                             </form>
-                            <form method="POST" action="/DuAnNhom3/public/admin/comments/status" class="d-inline">
+                            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/status" class="d-inline">
                                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                                 <input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
                                 <input type="hidden" name="status" value="hidden">
                                 <button class="btn btn-warning btn-sm">Ẩn</button>
                             </form>
-                            <form method="POST" action="/DuAnNhom3/public/admin/comments/delete" class="d-inline"
+                            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/delete" class="d-inline"
                                   onsubmit="return confirm('Xóa bình luận này?');">
                                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                                 <input type="hidden" name="id" value="<?= (int)$c['id'] ?>">

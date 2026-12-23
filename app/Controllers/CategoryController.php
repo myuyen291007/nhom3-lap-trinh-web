@@ -50,7 +50,7 @@ class CategoryController {
         }
 
         $this->categoryModel->create($name, $slug, $description);
-        header('Location: /DuAnNhom3/public/admin/categories');
+        header('Location: /nhom3-lap-trinh-web/public/admin/categories');
         exit;
     }
 
@@ -91,7 +91,7 @@ class CategoryController {
         }
 
         $this->categoryModel->update($id, $name, $slug, $description);
-        header('Location: /DuAnNhom3/public/admin/categories');
+        header('Location: /nhom3-lap-trinh-web/public/admin/categories');
         exit;
     }
 
@@ -104,7 +104,7 @@ class CategoryController {
         if ($id > 0) {
             $this->categoryModel->delete($id);
         }
-        header('Location: /DuAnNhom3/public/admin/categories');
+        header('Location: /nhom3-lap-trinh-web/public/admin/categories');
         exit;
     }
 }
