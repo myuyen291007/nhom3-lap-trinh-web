@@ -64,7 +64,13 @@ class AuthController {
                 'email' => $user['email'],
                 'role' => $user['role']
             ];
-            redirect('/');
+
+            // Phân quyền chuyển hướng sau khi đăng nhập
+            if ($user['role'] === 'admin') {
+                redirect('admin/categories');
+            } else {
+                redirect('/');
+            }
         } else {
             $error = "Sai tài khoản/mật khẩu hoặc tài khoản đang bị khóa.";
             require __DIR__ . '/../Views/auth/login.php';

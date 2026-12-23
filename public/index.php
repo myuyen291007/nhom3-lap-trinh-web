@@ -56,8 +56,35 @@ $db = isset($pdo) ? $pdo : (class_exists('Database') ? Database::getConnection()
 $commentModel = new CommentModel($db);
 $moderationController = new ModerationController($commentModel);
 
+feat/tv2-category
+require_once __DIR__ . '/../app/Controllers/CategoryController.php';
+
+$router->get('/admin/categories', ['CategoryController', 'index']);
+$router->get('/admin/categories/create', ['CategoryController', 'createForm']);
+$router->post('/admin/categories/store', ['CategoryController', 'store']);
+$router->get('/admin/categories/edit', ['CategoryController', 'editForm']);
+$router->post('/admin/categories/update', ['CategoryController', 'update']);
+$router->post('/admin/categories/delete', ['CategoryController', 'delete']);
+
+require_once __DIR__ . '/../app/Controllers/TagController.php';
+
+$router->get('/admin/tags', ['TagController', 'index']);
+$router->get('/admin/tags/create', ['TagController', 'createForm']);
+$router->post('/admin/tags/store', ['TagController', 'store']);
+$router->get('/admin/tags/edit', ['TagController', 'editForm']);
+$router->post('/admin/tags/update', ['TagController', 'update']);
+$router->post('/admin/tags/delete', ['TagController', 'delete']);
+
+require_once __DIR__ . '/../app/Controllers/HomeController.php';
+
+$router->get('/', ['HomeController', 'index']);
+$router->get('/category', ['HomeController', 'category']);
+$router->get('/post', ['HomeController', 'detail']);
+$router->get('/search', ['HomeController', 'search']);
+
 $router->get('/admin/comments',          fn() => $moderationController->index());
 $router->post('/comments/store',         fn() => $moderationController->store());
 $router->post('/admin/comments/status',  fn() => $moderationController->updateStatus());
 $router->post('/admin/comments/delete',  fn() => $moderationController->delete());
+main
 $router->dispatch();
