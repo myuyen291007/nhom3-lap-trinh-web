@@ -15,7 +15,7 @@ Hướng dẫn chạy dự án trên Local (XAMPP)
 ![Quản lý tài khoản](docs/screenshots/form_admin-users.png)
 4. Form thông tin cá nhân (/profile)
 ![Thông tin cá nhân](docs/screenshots/form_thongtincanhan.png)
-- TV2 - [Nguyễn Thị Thu Hiền]: Quản lý Danh mục (Category) (Đang thực hiện trên nhánh feat/tv2-category).
+- TV2 - [Ngô Phương Thùy]: Quản lý Danh mục (Category) (Đang thực hiện trên nhánh feat/tv2-category).
 - TV3 - [Phạm Thị Hải Yến]: Quản lý Bài viết (Post) (Đang thực hiện trên nhánh feat/tv3-post).
-- TV4 - [Ngô Phương Thùy]: Kiểm duyệt và Bình luận (Đang thực hiện trên nhánh feat/tv4-moderation).
+- TV4 - [Nguyễn Thị Thu Hiền]: Kiểm duyệt và Bình luận (Đang thực hiện trên nhánh feat/tv4-moderation).
 - TV5 - [Nguyễn Đức Quý Quân]: Thống kê và Tìm kiếm (Đang thực hiện trên nhánh feat/tv5-dashboard).
