@@ -38,4 +38,28 @@ $router->post('/admin/users/store', ['UserController', 'store']);
 $router->get('/admin/users/edit', ['UserController', 'edit']);
 $router->post('/admin/users/update', ['UserController', 'update']);
 
+require_once __DIR__ . '/../app/Controllers/CategoryController.php';
+
+$router->get('/admin/categories', ['CategoryController', 'index']);
+$router->get('/admin/categories/create', ['CategoryController', 'createForm']);
+$router->post('/admin/categories/store', ['CategoryController', 'store']);
+$router->get('/admin/categories/edit', ['CategoryController', 'editForm']);
+$router->post('/admin/categories/update', ['CategoryController', 'update']);
+$router->post('/admin/categories/delete', ['CategoryController', 'delete']);
+
+require_once __DIR__ . '/../app/Controllers/TagController.php';
+
+$router->get('/admin/tags', ['TagController', 'index']);
+$router->get('/admin/tags/create', ['TagController', 'createForm']);
+$router->post('/admin/tags/store', ['TagController', 'store']);
+$router->get('/admin/tags/edit', ['TagController', 'editForm']);
+$router->post('/admin/tags/update', ['TagController', 'update']);
+$router->post('/admin/tags/delete', ['TagController', 'delete']);
+
+require_once __DIR__ . '/../app/Controllers/HomeController.php';
+
+$router->get('/', ['HomeController', 'index']);
+$router->get('/category', ['HomeController', 'category']);
+$router->get('/post', ['HomeController', 'detail']);
+$router->get('/search', ['HomeController', 'search']);
 $router->dispatch();
