@@ -16,6 +16,9 @@ Hướng dẫn chạy dự án trên Local (XAMPP)
 4. Form thông tin cá nhân (/profile)
 ![Thông tin cá nhân](docs/screenshots/form_thongtincanhan.png)
 - TV2 - [Ngô Phương Thùy]: Quản lý Danh mục (Category) (Đang thực hiện trên nhánh feat/tv2-category).
-- TV3 - [Phạm Thị Hải Yến]: Quản lý Bài viết (Post) (Đang thực hiện trên nhánh feat/tv3-post).
+- TV3 - [Phạm Thị Hải Yến]: Quản lý Bài viết (Post) — đã hoàn thiện CRUD, validation phía server, upload ảnh an toàn (Post.php, PostController.php, app/Views/posts/*) và đã merge vào main.
+## Ảnh minh chứng hoạt động
+1. Danh sách bài viết: ![Danh sách bài viết](docs/screenshots/tv3_posts_list.png)
+2. Form thêm/sửa bài viết: ![Form thêm/sửa bài viết](docs/screenshots/tv3_post_create.png)
 - TV4 - [Nguyễn Thị Thu Hiền]: Kiểm duyệt và Bình luận (Đang thực hiện trên nhánh feat/tv4-moderation).
 - TV5 - [Nguyễn Đức Quý Quân]: Thống kê và Tìm kiếm (Đang thực hiện trên nhánh feat/tv5-dashboard).

@@ -11,7 +11,7 @@
         <div class="card-body p-4">
             <h3 class="text-center mb-4">Đăng ký tài khoản</h3>
             <?php if (!empty($error)): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
-            <form method="POST" action="/DuAnNhom3/public/register">
+            <form method="POST" action="/nhom3-lap-trinh-web/public/register">
                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 <div class="mb-3">
                     <label class="form-label">Họ và tên</label>
@@ -35,7 +35,7 @@
                 </div>
                 <button type="submit" class="btn btn-success w-100">Đăng ký</button>
             </form>
-            <p class="text-center mt-3 mb-0">Đã có tài khoản? <a href="/DuAnNhom3/public/login">Đăng nhập</a></p>
+            <p class="text-center mt-3 mb-0">Đã có tài khoản? <a href="/nhom3-lap-trinh-web/public/login">Đăng nhập</a></p>
         </div>
     </div>
 </div>
