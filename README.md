@@ -23,11 +23,11 @@ Hướng dẫn chạy dự án trên Local (XAMPP)
 2. Quản lý Danh mục (/admin/categories) - 1
 ![Quản lý Danh mục 1](docs/screenshots/tv2-danh-muc1.png)
 3. Quản lý Danh mục (/admin/categories) - 2
-![Quản lý Danh mục 2](docs/screenshots/tv2-danh-muc2.png)
+![Quản lý Danh mục 2](docs/screenshots/tv2-danh-muc2.jpg)
 4. Quản lý Danh mục (/admin/categories) - 3
-![Quản lý Danh mục 3](docs/screenshots/tv2-danh-muc3.png)
+![Quản lý Danh mục 3](docs/screenshots/tv2-danh-muc3.jpg)
 5. Quản lý Danh mục (/admin/categories) - 4
-![Quản lý Danh mục 4](docs/screenshots/tv2-danh-muc4.png)
+![Quản lý Danh mục 4](docs/screenshots/tv2-danh-muc4.jpg)
 6. Quản lý Thẻ (/admin/tags)
 ![Quản lý Thẻ](docs/screenshots/tv2-the.jpg)
 
