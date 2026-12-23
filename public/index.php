@@ -38,4 +38,14 @@ $router->post('/admin/users/store', ['UserController', 'store']);
 $router->get('/admin/users/edit', ['UserController', 'edit']);
 $router->post('/admin/users/update', ['UserController', 'update']);
 
+require_once __DIR__ . '/../app/Models/CommentModel.php';
+require_once __DIR__ . '/../app/Controllers/ModerationController.php';
+$db = isset($pdo) ? $pdo : (class_exists('Database') ? Database::getConnection() : null);
+$commentModel = new CommentModel($db);
+$moderationController = new ModerationController($commentModel);
+
+$router->get('/admin/comments',          fn() => $moderationController->index());
+$router->post('/comments/store',         fn() => $moderationController->store());
+$router->post('/admin/comments/status',  fn() => $moderationController->updateStatus());
+$router->post('/admin/comments/delete',  fn() => $moderationController->delete());
 $router->dispatch();
