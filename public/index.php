@@ -37,5 +37,9 @@ $router->get('/admin/users/create', ['UserController', 'create']);
 $router->post('/admin/users/store', ['UserController', 'store']);
 $router->get('/admin/users/edit', ['UserController', 'edit']);
 $router->post('/admin/users/update', ['UserController', 'update']);
+$router->get('/admin/dashboard', function() use ($pdo) {
+    require_once __DIR__ . '/../app/Controllers/DashboardController.php';
+    (new DashboardController($pdo))->index();
+});
 
 $router->dispatch();
