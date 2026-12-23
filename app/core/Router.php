@@ -30,7 +30,7 @@ class Router {
             call_user_func($callback);
         } else {
             http_response_code(404);
-            echo "<h1>404 - Không tìm thấy trang</h1><a href='/nhom3-lap-trinh-web/public/'>Về trang chủ</a>";
+            echo "<h1>404 - Không tìm thấy trang</h1><a href='/nhom-3-lap-trinh-web/public/'>Về trang chủ</a>";
         }
     }
 }

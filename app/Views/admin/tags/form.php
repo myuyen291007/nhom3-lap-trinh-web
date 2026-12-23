@@ -16,7 +16,7 @@
                 <div class="alert alert-danger"><?= e($error) ?></div>
             <?php endif; ?>
 
-            <form method="POST" action="/DuAnNhom3/public/admin/tags/<?= $isEdit ? 'update' : 'store' ?>">
+            <form method="POST" action="/nhom-3-lap-trinh-web/public/admin/tags/<?= $isEdit ? 'update' : 'store' ?>">
                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 <?php if ($isEdit): ?>
                     <input type="hidden" name="id" value="<?= (int) $tag['id'] ?>">
@@ -28,7 +28,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary">Lưu thẻ</button>
-                <a href="/DuAnNhom3/public/admin/tags" class="btn btn-secondary">Hủy</a>
+                <a href="/nhom-3-lap-trinh-web/public/admin/tags" class="btn btn-secondary">Hủy</a>
             </form>
         </div>
     </div>

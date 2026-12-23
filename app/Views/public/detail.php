@@ -6,7 +6,7 @@
     <title><?= e($post['title']) ?> - Tin Tức Nhóm 3</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="/DuAnNhom3/public/css/style.css" rel="stylesheet">
+    <link href="/nhom-3-lap-trinh-web/public/css/style.css" rel="stylesheet">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
 <header class="site-header sticky-top shadow-sm">
     <div class="container py-2">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <a href="/DuAnNhom3/public/" class="d-flex align-items-center gap-2 text-decoration-none">
+            <a href="/nhom-3-lap-trinh-web/public/" class="d-flex align-items-center gap-2 text-decoration-none">
                 <span class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;">
                     <i class="bi bi-book-half fs-4"></i>
                 </span>
@@ -25,12 +25,12 @@
             </a>
 
             <nav class="d-flex align-items-center gap-1 flex-wrap">
-                <a href="/DuAnNhom3/public/" class="nav-link nav-link-custom">
+                <a href="/nhom-3-lap-trinh-web/public/" class="nav-link nav-link-custom">
                     <i class="bi bi-house-door-fill me-1"></i> Trang chủ
                 </a>
                 <?php foreach ($categories as $cat): ?>
                     <?php $isActive = ($cat['id'] == ($post['category_id'] ?? 0)); ?>
-                    <a href="/DuAnNhom3/public/category?slug=<?= urlencode($cat['slug']) ?>"
+                    <a href="/nhom-3-lap-trinh-web/public/category?slug=<?= urlencode($cat['slug']) ?>"
                        class="nav-link <?= $isActive ? 'nav-pill-active' : 'nav-link-custom' ?>">
                         <i class="bi bi-newspaper me-1"></i> <?= e($cat['name']) ?>
                     </a>
@@ -38,11 +38,11 @@
             </nav>
 
             <div class="d-flex align-items-center gap-2">
-                <form class="position-relative" method="GET" action="/DuAnNhom3/public/search">
+                <form class="position-relative" method="GET" action="/nhom-3-lap-trinh-web/public/search">
                     <input class="form-control form-control-sm search-rounded" type="search" name="q" placeholder="Tìm bài viết...">
                     <button class="search-btn-icon" type="submit"><i class="bi bi-search"></i></button>
                 </form>
-                <a href="/DuAnNhom3/public/login" class="btn btn-login-pill text-nowrap">
+                <a href="/nhom-3-lap-trinh-web/public/login" class="btn btn-login-pill text-nowrap">
                     <i class="bi bi-person me-1"></i> Đăng nhập
                 </a>
             </div>
@@ -57,11 +57,11 @@
         <div class="col-lg-9">
             <article class="bg-white p-4 p-md-5 rounded-4 shadow-sm">
                 <div class="mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
-                    <a href="/DuAnNhom3/public/category?slug=<?= urlencode($post['category_slug'] ?? '') ?>"
+                    <a href="/nhom-3-lap-trinh-web/public/category?slug=<?= urlencode($post['category_slug'] ?? '') ?>"
                        class="badge bg-primary text-decoration-none px-3 py-2 rounded-pill">
                         <?= e($post['category_name'] ?? 'Chung') ?>
                     </a>
-                    <a href="/DuAnNhom3/public/" class="text-primary fw-semibold text-decoration-none small">
+                    <a href="/nhom-3-lap-trinh-web/public/" class="text-primary fw-semibold text-decoration-none small">
                         <i class="bi bi-arrow-left"></i> Về trang chủ
                     </a>
                 </div>
@@ -104,7 +104,7 @@
             <div class="sidebar-card">
                 <h5 class="sidebar-title"><i class="bi bi-layers-fill text-primary me-2"></i>Danh mục</h5>
                 <?php foreach ($categories as $cat): ?>
-                    <a href="/DuAnNhom3/public/category?slug=<?= urlencode($cat['slug']) ?>" class="cat-item">
+                    <a href="/nhom-3-lap-trinh-web/public/category?slug=<?= urlencode($cat['slug']) ?>" class="cat-item">
                         <span><i class="bi bi-bookmark-fill text-primary me-2"></i><?= e($cat['name']) ?></span>
                         <i class="bi bi-chevron-right text-muted small"></i>
                     </a>

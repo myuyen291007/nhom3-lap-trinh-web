@@ -60,7 +60,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary"><?= $isEdit ? 'Cập nhật' : 'Lưu bài viết' ?></button>
-                <a href="/nhom3-lap-trinh-web/public/posts" class="btn btn-secondary">Quay lại</a>
+                <a href="/nhom-3-lap-trinh-web/public/posts" class="btn btn-secondary">Quay lại</a>
             </form>
         </div>
     </div>

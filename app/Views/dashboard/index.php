@@ -9,7 +9,7 @@
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Thống kê hệ thống (TV5)</h2>
-        <a href="/DuAnNhom3/public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
+        <a href="/nhom-3-lap-trinh-web/public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
     </div>
 
     <div class="row g-3 mb-4">
@@ -50,7 +50,7 @@
     <div class="card shadow-sm">
         <div class="card-body">
             <h5 class="mb-3">Tìm kiếm bài viết</h5>
-            <form method="GET" action="/DuAnNhom3/public/admin/dashboard" class="d-flex gap-2 mb-3">
+            <form method="GET" action="/nhom-3-lap-trinh-web/public/admin/dashboard" class="d-flex gap-2 mb-3">
                 <input type="text" name="q" class="form-control" placeholder="Nhập tiêu đề bài viết..." value="<?= e($keyword) ?>">
                 <button type="submit" class="btn btn-primary">Tìm</button>
             </form>

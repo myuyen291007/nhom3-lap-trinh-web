@@ -69,7 +69,7 @@ class PostController {
                     'author_id'   => (int)Auth::user()['id'],
                     'status'      => $old['status'],
                 ]);
-                header('Location: /nhom3-lap-trinh-web/public/posts');
+                header('Location: /nhom-3-lap-trinh-web/public/posts');
                 exit;
             }
         }
@@ -132,7 +132,7 @@ class PostController {
                     'category_id' => $old['category_id'],
                     'status'      => $old['status'],
                 ]);
-                header('Location: /nhom3-lap-trinh-web/public/posts');
+                header('Location: /nhom-3-lap-trinh-web/public/posts');
                 exit;
             }
         }
@@ -152,7 +152,7 @@ class PostController {
                 $this->postModel->delete($id);
             }
         }
-        header('Location: /nhom3-lap-trinh-web/public/posts');
+        header('Location: /nhom-3-lap-trinh-web/public/posts');
         exit;
     }
 

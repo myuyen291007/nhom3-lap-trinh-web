@@ -4,7 +4,7 @@ function e($str) {
 }
 
 function redirect($path) {
-    header("Location: /nhom3-lap-trinh-web/public/" . ltrim($path, '/'));
+    header("Location: /nhom-3-lap-trinh-web/public/" . ltrim($path, '/'));
     exit;
 }
 
