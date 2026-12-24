@@ -1,6 +1,8 @@
 <?php
 $baseUrl = '/nhom3-lap-trinh-web/public';
 $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user_id'] ?? 0);
+$currentRole = (string)($user['role'] ?? $_SESSION['user']['role'] ?? $_SESSION['role'] ?? '');
+$isModerator = in_array($currentRole, ['admin', 'editor', 'moderator'], true);
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -36,6 +38,7 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
             <nav class="d-flex flex-wrap align-items-center gap-2">
                 <a href="<?= $baseUrl ?>/" class="nav-pill-custom"><i class="bi bi-house-door me-1"></i>Trang chủ</a>
                 <a href="<?= $baseUrl ?>/posts" class="nav-pill-custom active"><i class="bi bi-file-earmark-text me-1"></i>Quản lý bài viết</a>
+                <a href="<?= $baseUrl ?>/admin/comments" class="nav-pill-custom"><i class="bi bi-chat-left-text me-1"></i>Quản lý bình luận</a>
                 <a href="<?= $baseUrl ?>/logout" class="btn btn-primary btn-pill btn-sm ms-1">
                     <i class="bi bi-box-arrow-right me-1"></i>Đăng xuất
                 </a>
@@ -68,7 +71,7 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
                             <th style="width: 96px;">Ảnh</th>
                             <th>Tiêu đề, Tóm tắt &amp; Tags</th>
                             <th style="width: 145px;">Trạng thái</th>
-                            <th class="text-end pe-4" style="width: 245px;">Hành động</th>
+                            <th class="text-end pe-4" style="width: 360px;">Hành động</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -85,6 +88,8 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
                                     $status = $post['status'] ?? 'draft';
                                     $ownerId = (int)($post['author_id'] ?? $post['user_id'] ?? 0);
                                     $isOwner = ($ownerId > 0 && $ownerId === $currentUserId);
+                                    $csrfToken = htmlspecialchars($_SESSION['csrf_token'] ?? '');
+                                    $postId = (int)$post['id'];
                                     $thumb = '';
                                     foreach (['image', 'thumbnail', 'featured_image', 'cover_image', 'image_url'] as $col) {
                                         if (!empty($post[$col])) {
@@ -94,7 +99,7 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
                                     }
                                 ?>
                                 <tr>
-                                    <td class="ps-4 fw-semibold text-muted">#<?= (int)$post['id'] ?></td>
+                                    <td class="ps-4 fw-semibold text-muted">#<?= $postId ?></td>
                                     <td>
                                         <?php if ($thumb !== ''): ?>
                                             <img src="<?= $baseUrl ?>/uploads/<?= htmlspecialchars($thumb) ?>" alt="Ảnh bài viết" class="thumb-img">
@@ -122,8 +127,12 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
                                         <?php endif; ?>
                                     </td>
                                     <td>
-                                        <?php if ($status === 'published' || $status === 'approved'): ?>
-                                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">Đã duyệt</span>
+                                        <?php if ($status === 'published'): ?>
+                                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">Đã xuất bản</span>
+                                        <?php elseif ($status === 'approved'): ?>
+                                            <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2">Đã duyệt</span>
+                                        <?php elseif ($status === 'hidden'): ?>
+                                            <span class="badge rounded-pill bg-dark-subtle text-dark border border-dark-subtle px-3 py-2">Đã ẩn</span>
                                         <?php elseif ($status === 'rejected'): ?>
                                             <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle px-3 py-2">Từ chối</span>
                                         <?php elseif ($status === 'draft'): ?>
@@ -133,29 +142,62 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
                                         <?php endif; ?>
                                     </td>
                                     <td class="text-end pe-4">
-                                        <?php if ($isOwner): ?>
-                                            <?php if ($status === 'draft' || $status === 'rejected'): ?>
-                                                <form action="<?= $baseUrl ?>/posts/submit" method="POST" class="d-inline me-1">
-                                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-                                                    <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
-                                                    <button type="submit" class="btn btn-sm btn-success rounded-pill px-2.5">
-                                                        <i class="bi bi-send"></i> Gửi
+                                        <div class="d-flex flex-wrap gap-1 justify-content-end">
+                                            <!-- 4 nút thao tác TV4: Duyệt / Từ chối / Xuất bản / Ẩn -->
+                                            <form action="<?= $baseUrl ?>/admin/posts/approve" method="POST" class="d-inline">
+                                                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                <input type="hidden" name="id" value="<?= $postId ?>">
+                                                <button type="submit" class="btn btn-sm btn-success rounded-pill px-2" <?= $status === 'approved' ? 'disabled' : '' ?> title="Duyệt bài">
+                                                    <i class="bi bi-check-circle"></i> Duyệt
+                                                </button>
+                                            </form>
+
+                                            <form action="<?= $baseUrl ?>/admin/posts/reject" method="POST" class="d-inline">
+                                                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                <input type="hidden" name="id" value="<?= $postId ?>">
+                                                <button type="submit" class="btn btn-sm btn-danger rounded-pill px-2" <?= $status === 'rejected' ? 'disabled' : '' ?> title="Từ chối">
+                                                    <i class="bi bi-x-circle"></i> Từ chối
+                                                </button>
+                                            </form>
+
+                                            <form action="<?= $baseUrl ?>/admin/posts/publish" method="POST" class="d-inline">
+                                                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                <input type="hidden" name="id" value="<?= $postId ?>">
+                                                <button type="submit" class="btn btn-sm btn-primary rounded-pill px-2" <?= $status === 'published' ? 'disabled' : '' ?> title="Xuất bản">
+                                                    <i class="bi bi-upload"></i> Xuất bản
+                                                </button>
+                                            </form>
+
+                                            <form action="<?= $baseUrl ?>/admin/posts/hide" method="POST" class="d-inline">
+                                                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                <input type="hidden" name="id" value="<?= $postId ?>">
+                                                <button type="submit" class="btn btn-sm btn-secondary rounded-pill px-2" <?= $status === 'hidden' ? 'disabled' : '' ?> title="Ẩn bài">
+                                                    <i class="bi bi-eye-slash"></i> Ẩn
+                                                </button>
+                                            </form>
+
+                                            <?php if ($isOwner): ?>
+                                                <?php if ($status === 'draft' || $status === 'rejected'): ?>
+                                                    <form action="<?= $baseUrl ?>/posts/submit" method="POST" class="d-inline">
+                                                        <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                        <input type="hidden" name="id" value="<?= $postId ?>">
+                                                        <button type="submit" class="btn btn-sm btn-outline-success rounded-pill px-2">
+                                                            <i class="bi bi-send"></i> Gửi
+                                                        </button>
+                                                    </form>
+                                                <?php endif; ?>
+                                                <a href="<?= $baseUrl ?>/posts/edit?id=<?= $postId ?>" class="btn btn-sm btn-outline-primary rounded-pill px-2">
+                                                    <i class="bi bi-pencil-square"></i> Sửa
+                                                </a>
+                                                <form action="<?= $baseUrl ?>/posts/delete" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa bài viết này?');">
+                                                    <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                    <input type="hidden" name="id" value="<?= $postId ?>">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">
+                                                        <i class="bi bi-trash"></i> Xóa
                                                     </button>
                                                 </form>
                                             <?php endif; ?>
-                                            <a href="<?= $baseUrl ?>/posts/edit?id=<?= (int)$post['id'] ?>" class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1">
-                                                <i class="bi bi-pencil-square"></i> Sửa
-                                            </a>
-                                            <form action="<?= $baseUrl ?>/posts/delete" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa bài viết này?');">
-                                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-                                                <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
-                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
-                                                    <i class="bi bi-trash"></i> Xóa
-                                                </button>
-                                            </form>
-                                        <?php else: ?>
-                                            <span class="text-muted small fst-italic">Chỉ tác giả</span>
-                                        <?php endif; ?>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
