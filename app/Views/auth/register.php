@@ -11,11 +11,7 @@
         <div class="card-body p-4">
             <h3 class="text-center mb-4">Đăng ký tài khoản</h3>
             <?php if (!empty($error)): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
-<<<<<<< HEAD
             <form method="POST" action="/nhom3-lap-trinh-web/public/register">
-=======
-            <form method="POST" action="//nhom3-lap-trinh-web/public//public/register">
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 <div class="mb-3">
                     <label class="form-label">Họ và tên</label>
@@ -39,11 +35,7 @@
                 </div>
                 <button type="submit" class="btn btn-success w-100">Đăng ký</button>
             </form>
-<<<<<<< HEAD
             <p class="text-center mt-3 mb-0">Đã có tài khoản? <a href="/nhom3-lap-trinh-web/public/login">Đăng nhập</a></p>
-=======
-            <p class="text-center mt-3 mb-0">Đã có tài khoản? <a href="//nhom3-lap-trinh-web/public//public/login">Đăng nhập</a></p>
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         </div>
     </div>
 </div>

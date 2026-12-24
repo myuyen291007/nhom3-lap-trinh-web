@@ -1,5 +1,5 @@
 <?php
-$baseUrl = '///nhom3-lap-trinh-web/public//public//public'; 
+$baseUrl = '/nhom3-lap-trinh-web/public';
 $isEdit = !empty($post['id']);
 $actionUrl = $isEdit ? "$baseUrl/posts/update" : "$baseUrl/posts/store";
 ?>
@@ -176,7 +176,7 @@ $actionUrl = $isEdit ? "$baseUrl/posts/update" : "$baseUrl/posts/store";
                     <?php endif; ?>
                 </div>
 
-                <div class="mb-4">
+                <div class="mb-3">
                     <label for="image" class="form-label fw-semibold">Ảnh đại diện (JPG, PNG, WEBP - tối đa 2MB)</label>
                     <input type="file"
                            id="image"
@@ -198,26 +198,21 @@ $actionUrl = $isEdit ? "$baseUrl/posts/update" : "$baseUrl/posts/store";
                     <?php endif; ?>
                 </div>
 
+                <div class="mb-4">
+                    <label for="status" class="form-label fw-semibold">Trạng thái</label>
+                    <?php $currentStatus = $old['status'] ?? $post['status'] ?? 'draft'; ?>
+                    <select id="status" name="status" class="form-select">
+                        <option value="draft" <?= $currentStatus === 'draft' ? 'selected' : '' ?>>Bản nháp (draft)</option>
+                        <option value="pending" <?= $currentStatus === 'pending' ? 'selected' : '' ?>>Gửi duyệt (pending)</option>
+                    </select>
+                </div>
+
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top">
                     <a href="<?= $baseUrl ?>/posts" class="btn btn-light btn-pill border">Hủy</a>
                     <button type="submit" class="btn btn-primary btn-pill">
                         <i class="bi bi-send me-1"></i><?= $isEdit ? 'Lưu cập nhật' : 'Đăng bài viết' ?>
                     </button>
                 </div>
-<<<<<<< HEAD
-
-                <div class="mb-3">
-                    <label class="form-label">Trạng thái</label>
-                    <select name="status" class="form-select">
-                        <option value="draft" <?= (($old['status'] ?? '') === 'draft') ? 'selected' : '' ?>>Bản nháp (draft)</option>
-                        <option value="pending" <?= (($old['status'] ?? '') === 'pending') ? 'selected' : '' ?>>Gửi duyệt (pending)</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn btn-primary"><?= $isEdit ? 'Cập nhật' : 'Lưu bài viết' ?></button>
-                <a href="/nhom3-lap-trinh-web/public/posts" class="btn btn-secondary">Quay lại</a>
-=======
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
             </form>
         </div>
     </main>

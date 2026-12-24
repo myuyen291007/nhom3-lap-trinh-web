@@ -29,11 +29,7 @@ class Auth {
 
     public static function requireLogin() {
         if (!self::check()) {
-<<<<<<< HEAD
             header("Location: /nhom3-lap-trinh-web/public/login");
-=======
-            header("Location: //nhom3-lap-trinh-web/public//public/login");
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
             exit;
         }
     }
@@ -42,11 +38,7 @@ class Auth {
         self::requireLogin();
         if (!in_array($_SESSION['user']['role'], $roles)) {
             http_response_code(403);
-<<<<<<< HEAD
             die("<h1>403 - Truy cập bị từ chối</h1><p>Bạn không có quyền truy cập trang này.</p><a href='/nhom3-lap-trinh-web/public/'>Quay lại trang chủ</a>");
-=======
-            die("<h1>403 - Truy cập bị từ chối</h1><p>Bạn không có quyền truy cập trang này.</p><a href='//nhom3-lap-trinh-web/public//public/'>Quay lại trang chủ</a>");
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         }
     }
 }

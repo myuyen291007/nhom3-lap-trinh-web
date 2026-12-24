@@ -74,39 +74,6 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
         }
     </style>
 </head>
-<<<<<<< HEAD
-<body class="bg-light">
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Bài viết của tôi</h3>
-        <div>
-            <a href="/nhom3-lap-trinh-web/public/posts/create" class="btn btn-success">+ Viết bài mới</a>
-            <a href="/nhom3-lap-trinh-web/public/" class="btn btn-secondary">Trang chủ</a>
-        </div>
-    </div>
-
-    <div class="card shadow-sm">
-        <table class="table table-bordered table-hover mb-0">
-            <thead class="table-light">
-                <tr>
-                    <th>ID</th>
-                    <th>Ảnh</th>
-                    <th>Tiêu đề</th>
-                    <th>Danh mục</th>
-                    <th>Trạng thái</th>
-                    <th>Hành động</th>
-                </tr>
-            </thead>
-            <tbody>
-            <?php if (empty($posts)): ?>
-                <tr><td colspan="6" class="text-center text-muted">Chưa có bài viết nào.</td></tr>
-            <?php else: foreach ($posts as $p): ?>
-                <tr>
-                    <td><?= (int)$p['id'] ?></td>
-                    <td>
-                        <?php if (!empty($p['thumbnail'])): ?>
-                            <img src="/nhom3-lap-trinh-web/public/<?= e($p['thumbnail']) ?>" width="60" class="rounded">
-=======
 <body>
 
     <header class="topbar mb-4">
@@ -165,7 +132,6 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                                     Chưa có bài viết nào. Bấm <strong>Viết bài mới</strong> để bắt đầu đăng bài!
                                 </td>
                             </tr>
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
                         <?php else: ?>
                             <?php foreach ($posts as $post): ?>
                                 <tr>
@@ -173,6 +139,8 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                                     <td>
                                         <?php if (!empty($post['image'])): ?>
                                             <img src="<?= $baseUrl ?>/uploads/<?= htmlspecialchars(basename((string)$post['image'])) ?>" alt="Ảnh bài viết" class="thumb-img">
+                                        <?php elseif (!empty($post['thumbnail'])): ?>
+                                            <img src="<?= $baseUrl ?>/<?= e($post['thumbnail']) ?>" alt="Ảnh bài viết" class="thumb-img">
                                         <?php else: ?>
                                             <div class="thumb-img bg-light d-flex align-items-center justify-content-center text-muted">
                                                 <i class="bi bi-image"></i>
@@ -219,7 +187,7 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                                             <i class="bi bi-pencil-square"></i> Sửa
                                         </a>
                                         <form action="<?= $baseUrl ?>/posts/delete" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa bài viết này?');">
-                                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                                            <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                                             <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
                                             <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
                                                 <i class="bi bi-trash"></i> Xóa
@@ -229,26 +197,6 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                                 </tr>
                             <?php endforeach; ?>
                         <?php endif; ?>
-<<<<<<< HEAD
-                    </td>
-                    <td><?= e($p['title']) ?></td>
-                    <td><?= e($p['category_name'] ?? 'Chưa phân loại') ?></td>
-                    <td><span class="badge bg-info text-dark"><?= e($p['status']) ?></span></td>
-                    <td class="d-flex gap-1">
-                        <a href="/nhom3-lap-trinh-web/public/posts/edit?id=<?= (int)$p['id'] ?>" class="btn btn-warning btn-sm">Sửa</a>
-                        <form method="POST" action="/nhom3-lap-trinh-web/public/posts/delete" onsubmit="return confirm('Xóa bài viết này?')">
-                            <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
-                            <input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
-                            <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
-                        </form>
-                    </td>
-                </tr>
-            <?php endforeach; endif; ?>
-            </tbody>
-        </table>
-    </div>
-</div>
-=======
                     </tbody>
                 </table>
             </div>
@@ -256,6 +204,5 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
 </body>
 </html>

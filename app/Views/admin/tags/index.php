@@ -6,15 +6,7 @@
     <title>Quản lý Thẻ (Tags) - Tin Tức Nhóm 3</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-<<<<<<< HEAD
     <link href="/nhom3-lap-trinh-web/public/css/style.css" rel="stylesheet">
-=======
-<<<<<<< HEAD
-    <link href="//nhom3-lap-trinh-web/public//public/css/style.css" rel="stylesheet">
-=======
-    <link href="///nhom3-lap-trinh-web/public//public//public/css/style.css" rel="stylesheet">
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
 </head>
 <body>
 
@@ -22,15 +14,7 @@
 <header class="site-header sticky-top shadow-sm">
     <div class="container py-2">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-<<<<<<< HEAD
             <a href="/nhom3-lap-trinh-web/public/" class="d-flex align-items-center gap-2 text-decoration-none">
-=======
-<<<<<<< HEAD
-            <a href="//nhom3-lap-trinh-web/public//public/" class="d-flex align-items-center gap-2 text-decoration-none">
-=======
-            <a href="///nhom3-lap-trinh-web/public//public//public/" class="d-flex align-items-center gap-2 text-decoration-none">
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
                 <span class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;">
                     <i class="bi bi-book-half fs-4"></i>
                 </span>
@@ -41,45 +25,19 @@
             </a>
 
             <nav class="d-flex align-items-center gap-1 flex-wrap">
-<<<<<<< HEAD
                 <a href="/nhom3-lap-trinh-web/public/" class="nav-link nav-link-custom">
-=======
-<<<<<<< HEAD
-                <a href="//nhom3-lap-trinh-web/public//public/" class="nav-link nav-link-custom">
                     <i class="bi bi-house-door-fill me-1"></i> Trang chủ
                 </a>
-                <a href="//nhom3-lap-trinh-web/public//public/admin/categories" class="nav-link nav-link-custom">
+                <a href="/nhom3-lap-trinh-web/public/admin/categories" class="nav-link nav-link-custom">
                     <i class="bi bi-folder-fill me-1"></i> Danh mục
                 </a>
-                <a href="//nhom3-lap-trinh-web/public//public/admin/tags" class="nav-link nav-pill-active">
-=======
-                <a href="///nhom3-lap-trinh-web/public//public//public/" class="nav-link nav-link-custom">
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
-                    <i class="bi bi-house-door-fill me-1"></i> Trang chủ
-                </a>
-                <a href="///nhom3-lap-trinh-web/public//public//public/admin/categories" class="nav-link nav-link-custom">
-                    <i class="bi bi-folder-fill me-1"></i> Danh mục
-                </a>
-<<<<<<< HEAD
                 <a href="/nhom3-lap-trinh-web/public/admin/tags" class="nav-link nav-pill-active">
-=======
-                <a href="///nhom3-lap-trinh-web/public//public//public/admin/tags" class="nav-link nav-pill-active">
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
                     <i class="bi bi-tags-fill me-1"></i> Thẻ (Tags)
                 </a>
             </nav>
 
             <div class="d-flex align-items-center gap-2">
-<<<<<<< HEAD
                 <a href="/nhom3-lap-trinh-web/public/admin/tags/create" class="btn btn-login-pill text-nowrap">
-=======
-<<<<<<< HEAD
-                <a href="//nhom3-lap-trinh-web/public//public/admin/tags/create" class="btn btn-login-pill text-nowrap">
-=======
-                <a href="///nhom3-lap-trinh-web/public//public//public/admin/tags/create" class="btn btn-login-pill text-nowrap">
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
                     <i class="bi bi-plus-lg me-1"></i> Thêm thẻ mới
                 </a>
             </div>
@@ -120,7 +78,7 @@
                                     </td>
                                 </tr>
                             <?php else: ?>
-                                <?php foreach ($tags as $tag): ?>
+                                <?php foreach ($tags as$tag): ?>
                                     <tr>
                                         <td class="fw-semibold text-secondary"><?= $tag['id'] ?></td>
                                         <td class="fw-bold text-dark">#<?= e($tag['name']) ?></td>
@@ -130,27 +88,11 @@
                                             </span>
                                         </td>
                                         <td class="text-end text-nowrap">
-<<<<<<< HEAD
                                             <a href="/nhom3-lap-trinh-web/public/admin/tags/edit?id=<?= $tag['id'] ?>"
                                                class="btn btn-sm btn-warning rounded-pill px-3 me-1">
                                                 <i class="bi bi-pencil-square me-1"></i>Sửa
                                             </a>
                                             <a href="/nhom3-lap-trinh-web/public/admin/tags/delete?id=<?= $tag['id'] ?>"
-=======
-<<<<<<< HEAD
-                                            <a href="//nhom3-lap-trinh-web/public//public/admin/tags/edit?id=<?= $tag['id'] ?>"
-                                               class="btn btn-sm btn-warning rounded-pill px-3 me-1">
-                                                <i class="bi bi-pencil-square me-1"></i>Sửa
-                                            </a>
-                                            <a href="//nhom3-lap-trinh-web/public//public/admin/tags/delete?id=<?= $tag['id'] ?>"
-=======
-                                            <a href="///nhom3-lap-trinh-web/public//public//public/admin/tags/edit?id=<?= $tag['id'] ?>"
-                                               class="btn btn-sm btn-warning rounded-pill px-3 me-1">
-                                                <i class="bi bi-pencil-square me-1"></i>Sửa
-                                            </a>
-                                            <a href="///nhom3-lap-trinh-web/public//public//public/admin/tags/delete?id=<?= $tag['id'] ?>"
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
                                                onclick="return confirm('Bạn có chắc muốn xóa thẻ này?')"
                                                class="btn btn-sm btn-danger rounded-pill px-3">
                                                 <i class="bi bi-trash me-1"></i>Xóa
@@ -169,35 +111,15 @@
         <aside class="col-lg-3">
             <div class="sidebar-card">
                 <h5 class="sidebar-title"><i class="bi bi-grid-fill text-primary me-2"></i>Menu Quản trị</h5>
-<<<<<<< HEAD
                 <a href="/nhom3-lap-trinh-web/public/admin/categories" class="cat-item">
-=======
-<<<<<<< HEAD
-                <a href="//nhom3-lap-trinh-web/public//public/admin/categories" class="cat-item">
                     <span><i class="bi bi-folder-fill text-primary me-2"></i>Quản lý Danh mục</span>
                     <i class="bi bi-chevron-right text-muted small"></i>
                 </a>
-                <a href="//nhom3-lap-trinh-web/public//public/admin/tags" class="cat-item">
+                <a href="/nhom3-lap-trinh-web/public/admin/tags" class="cat-item">
                     <span><i class="bi bi-tags-fill text-primary me-2"></i>Quản lý Thẻ</span>
                     <i class="bi bi-chevron-right text-muted small"></i>
                 </a>
-                <a href="//nhom3-lap-trinh-web/public//public/" class="cat-item">
-=======
-                <a href="///nhom3-lap-trinh-web/public//public//public/admin/categories" class="cat-item">
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
-                    <span><i class="bi bi-folder-fill text-primary me-2"></i>Quản lý Danh mục</span>
-                    <i class="bi bi-chevron-right text-muted small"></i>
-                </a>
-                <a href="///nhom3-lap-trinh-web/public//public//public/admin/tags" class="cat-item">
-                    <span><i class="bi bi-tags-fill text-primary me-2"></i>Quản lý Thẻ</span>
-                    <i class="bi bi-chevron-right text-muted small"></i>
-                </a>
-<<<<<<< HEAD
                 <a href="/nhom3-lap-trinh-web/public/" class="cat-item">
-=======
-                <a href="///nhom3-lap-trinh-web/public//public//public/" class="cat-item">
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
                     <span><i class="bi bi-house-door-fill text-primary me-2"></i>Xem Trang chủ</span>
                     <i class="bi bi-chevron-right text-muted small"></i>
                 </a>
@@ -221,8 +143,3 @@
             <div class="small"><i class="bi bi-geo-alt me-1"></i> Trường Đại học Thủ đô Hà Nội (HNMU)</div>
             <div class="small text-white-50">© 2026 Tin Tức Nhóm 3. All rights reserved.</div>
         </div>
-    </div>
-</footer>
-
-</body>
-</html>

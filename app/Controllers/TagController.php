@@ -47,11 +47,7 @@ class TagController {
         }
 
         $this->tagModel->create($name, $slug);
-<<<<<<< HEAD
         header('Location: /nhom3-lap-trinh-web/public/admin/tags');
-=======
-        header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/tags');
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 
@@ -89,11 +85,7 @@ class TagController {
         }
 
         $this->tagModel->update($id, $name, $slug);
-<<<<<<< HEAD
         header('Location: /nhom3-lap-trinh-web/public/admin/tags');
-=======
-        header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/tags');
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 
@@ -105,11 +97,7 @@ class TagController {
         if ($id > 0) {
             $this->tagModel->delete($id);
         }
-<<<<<<< HEAD
         header('Location: /nhom3-lap-trinh-web/public/admin/tags');
-=======
-        header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/tags');
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 }

@@ -4,84 +4,14 @@ require_once __DIR__ . '/../Models/Post.php';
 class PostController
 {
     private Post $postModel;
-    private string $baseUrl = '///nhom3-lap-trinh-web/public//public//public';
+    private string $baseUrl = '/nhom3-lap-trinh-web/public';
 
-<<<<<<< HEAD
-    public function __construct() {
-        global $pdo;
-        $this->postModel = new Post($pdo);
-    }
-
-    public function index(): void {
-        Auth::requireLogin();
-        $user = Auth::user();
-        $posts = $this->postModel->getByAuthor((int)$user['id']);
-        require __DIR__ . '/../Views/posts/index.php';
-    }
-
-  
-    public function create(): void {
-        Auth::requireRole(['author', 'editor', 'admin']);
-        $categories = $this->postModel->getCategories();
-        $errors = [];
-        $old = ['title' => '', 'summary' => '', 'content' => '', 'category_id' => '', 'status' => 'draft'];
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            Auth::verifyCsrf($_POST['csrf_token'] ?? '');
-
-            $old['title']       = trim($_POST['title'] ?? '');
-            $old['summary']     = trim($_POST['summary'] ?? '');
-            $old['content']     = trim($_POST['content'] ?? '');
-            $old['category_id'] = (int)($_POST['category_id'] ?? 0);
-            $old['status']      = in_array($_POST['status'] ?? 'draft', ['draft', 'pending'], true) ? $_POST['status'] : 'draft';
-
-            // Validation
-            if ($old['title'] === '' || mb_strlen($old['title']) < 5) {
-                $errors['title'] = 'Tiêu đề bắt buộc nhập và tối thiểu 5 ký tự.';
-            }
-            if ($old['summary'] === '') {
-                $errors['summary'] = 'Tóm tắt không được để trống.';
-            }
-            if ($old['content'] === '' || mb_strlen($old['content']) < 20) {
-                $errors['content'] = 'Nội dung bài viết tối thiểu 20 ký tự.';
-            }
-            if ($old['category_id'] <= 0) {
-                $errors['category_id'] = 'Vui lòng chọn danh mục.';
-            }
-
-            // Xử lý upload ảnh đại diện (nếu có)
-            $thumbnail = null;
-            if (!empty($_FILES['thumbnail']['name'])) {
-                $uploadResult = $this->handleUpload($_FILES['thumbnail']);
-                if (isset($uploadResult['error'])) {
-                    $errors['thumbnail'] = $uploadResult['error'];
-                } else {
-                    $thumbnail = $uploadResult['path'];
-                }
-            }
-
-            if (empty($errors)) {
-                $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $old['title']), '-')) . '-' . time();
-                $this->postModel->create([
-                    'title'       => $old['title'],
-                    'slug'        => $slug,
-                    'summary'     => $old['summary'],
-                    'content'     => $old['content'],
-                    'thumbnail'   => $thumbnail,
-                    'category_id' => $old['category_id'],
-                    'author_id'   => (int)Auth::user()['id'],
-                    'status'      => $old['status'],
-                ]);
-                header('Location: /nhom3-lap-trinh-web/public/posts');
-                exit;
-=======
     public function __construct(?PDO $pdo = null)
     {
         if ($pdo === null) {
             global $pdo;
             if (!($pdo instanceof PDO) && class_exists('Database') && method_exists('Database', 'getConnection')) {
                 $pdo = Database::getConnection();
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
             }
         }
 
@@ -160,65 +90,12 @@ class PostController
             exit('Bạn không có quyền chỉnh sửa bài viết này.');
         }
 
-<<<<<<< HEAD
-        $categories = $this->postModel->getCategories();
-        $errors = [];
-        $old = $post;
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            Auth::verifyCsrf($_POST['csrf_token'] ?? '');
-
-            $old['title']       = trim($_POST['title'] ?? '');
-            $old['summary']     = trim($_POST['summary'] ?? '');
-            $old['content']     = trim($_POST['content'] ?? '');
-            $old['category_id'] = (int)($_POST['category_id'] ?? 0);
-            $old['status']      = in_array($_POST['status'] ?? 'draft', ['draft', 'pending'], true) ? $_POST['status'] : 'draft';
-
-            if ($old['title'] === '' || mb_strlen($old['title']) < 5) {
-                $errors['title'] = 'Tiêu đề tối thiểu 5 ký tự.';
-            }
-            if ($old['summary'] === '') {
-                $errors['summary'] = 'Tóm tắt không được để trống.';
-            }
-            if ($old['content'] === '' || mb_strlen($old['content']) < 20) {
-                $errors['content'] = 'Nội dung tối thiểu 20 ký tự.';
-            }
-
-            $thumbnail = $post['thumbnail'];
-            if (!empty($_FILES['thumbnail']['name'])) {
-                $uploadResult = $this->handleUpload($_FILES['thumbnail']);
-                if (isset($uploadResult['error'])) {
-                    $errors['thumbnail'] = $uploadResult['error'];
-                } else {
-                    $thumbnail = $uploadResult['path'];
-                }
-            }
-
-            if (empty($errors)) {
-                $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $old['title']), '-')) . '-' . time();
-                $this->postModel->update($id, [
-                    'title'       => $old['title'],
-                    'slug'        => $slug,
-                    'summary'     => $old['summary'],
-                    'content'     => $old['content'],
-                    'thumbnail'   => $thumbnail,
-                    'category_id' => $old['category_id'],
-                    'status'      => $old['status'],
-                ]);
-                header('Location: /nhom3-lap-trinh-web/public/posts');
-                exit;
-            }
-        }
-
-        require __DIR__ . '/../Views/posts/form.php';
-=======
         $this->render('posts/form', [
             'post'       => $post,
             'old'        => [],
             'errors'     => [],
             'categories' => $this->postModel->getCategories(),
         ]);
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
     }
 
     public function update(): void
@@ -319,9 +196,6 @@ class PostController
                 $unique[$key] = $tag;
             }
         }
-<<<<<<< HEAD
-        header('Location: /nhom3-lap-trinh-web/public/posts');
-=======
         return implode(', ', $unique);
     }
 
@@ -445,7 +319,6 @@ class PostController
     private function redirect(string $path): void
     {
         header('Location: ' . $this->baseUrl . $path);
->>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 }
