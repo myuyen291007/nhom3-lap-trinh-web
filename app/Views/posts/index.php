@@ -1,8 +1,8 @@
 <?php
 $baseUrl = '/nhom3-lap-trinh-web/public';
 $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user_id'] ?? 0);
-$currentRole = (string)($user['role'] ?? $_SESSION['user']['role'] ?? $_SESSION['role'] ?? '');
-$isModerator = in_array($currentRole, ['admin', 'editor', 'moderator'], true);
+$currentRole = strtolower(trim((string)($user['role'] ?? $_SESSION['user']['role'] ?? $_SESSION['role'] ?? '')));
+$isAdmin = ($currentRole === 'admin');
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -38,7 +38,9 @@ $isModerator = in_array($currentRole, ['admin', 'editor', 'moderator'], true);
             <nav class="d-flex flex-wrap align-items-center gap-2">
                 <a href="<?= $baseUrl ?>/" class="nav-pill-custom"><i class="bi bi-house-door me-1"></i>Trang chủ</a>
                 <a href="<?= $baseUrl ?>/posts" class="nav-pill-custom active"><i class="bi bi-file-earmark-text me-1"></i>Quản lý bài viết</a>
-                <a href="<?= $baseUrl ?>/admin/comments" class="nav-pill-custom"><i class="bi bi-chat-left-text me-1"></i>Quản lý bình luận</a>
+                <?php if ($isAdmin): ?>
+                    <a href="<?= $baseUrl ?>/admin/comments" class="nav-pill-custom"><i class="bi bi-chat-left-text me-1"></i>Quản lý bình luận</a>
+                <?php endif; ?>
                 <a href="<?= $baseUrl ?>/logout" class="btn btn-primary btn-pill btn-sm ms-1">
                     <i class="bi bi-box-arrow-right me-1"></i>Đăng xuất
                 </a>
@@ -48,7 +50,7 @@ $isModerator = in_array($currentRole, ['admin', 'editor', 'moderator'], true);
 
     <main class="container pb-5">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-            <h4 class="section-title mb-0">Bài viết của tôi</h4>
+            <h4 class="section-title mb-0"><?= $isAdmin ? 'Quản lý & kiểm duyệt bài viết' : 'Bài viết của tôi' ?></h4>
             <a href="<?= $baseUrl ?>/posts/create" class="btn btn-primary btn-pill">
                 <i class="bi bi-plus-lg me-1"></i>Viết bài mới
             </a>
@@ -71,7 +73,7 @@ $isModerator = in_array($currentRole, ['admin', 'editor', 'moderator'], true);
                             <th style="width: 96px;">Ảnh</th>
                             <th>Tiêu đề, Tóm tắt &amp; Tags</th>
                             <th style="width: 145px;">Trạng thái</th>
-                            <th class="text-end pe-4" style="width: 360px;">Hành động</th>
+                            <th class="text-end pe-4" style="width: <?= $isAdmin ? '360px' : '245px' ?>;">Hành động</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -143,38 +145,40 @@ $isModerator = in_array($currentRole, ['admin', 'editor', 'moderator'], true);
                                     </td>
                                     <td class="text-end pe-4">
                                         <div class="d-flex flex-wrap gap-1 justify-content-end">
-                                            <!-- 4 nút thao tác TV4: Duyệt / Từ chối / Xuất bản / Ẩn -->
-                                            <form action="<?= $baseUrl ?>/admin/posts/approve" method="POST" class="d-inline">
-                                                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
-                                                <input type="hidden" name="id" value="<?= $postId ?>">
-                                                <button type="submit" class="btn btn-sm btn-success rounded-pill px-2" <?= $status === 'approved' ? 'disabled' : '' ?> title="Duyệt bài">
-                                                    <i class="bi bi-check-circle"></i> Duyệt
-                                                </button>
-                                            </form>
+                                            <?php if ($isAdmin): ?>
+                                                <!-- Chỉ Admin mới thấy 4 nút Duyệt / Từ chối / Xuất bản / Ẩn -->
+                                                <form action="<?= $baseUrl ?>/admin/posts/approve" method="POST" class="d-inline">
+                                                    <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                    <input type="hidden" name="id" value="<?= $postId ?>">
+                                                    <button type="submit" class="btn btn-sm btn-success rounded-pill px-2" <?= $status === 'approved' ? 'disabled' : '' ?> title="Duyệt bài">
+                                                        <i class="bi bi-check-circle"></i> Duyệt
+                                                    </button>
+                                                </form>
 
-                                            <form action="<?= $baseUrl ?>/admin/posts/reject" method="POST" class="d-inline">
-                                                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
-                                                <input type="hidden" name="id" value="<?= $postId ?>">
-                                                <button type="submit" class="btn btn-sm btn-danger rounded-pill px-2" <?= $status === 'rejected' ? 'disabled' : '' ?> title="Từ chối">
-                                                    <i class="bi bi-x-circle"></i> Từ chối
-                                                </button>
-                                            </form>
+                                                <form action="<?= $baseUrl ?>/admin/posts/reject" method="POST" class="d-inline">
+                                                    <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                    <input type="hidden" name="id" value="<?= $postId ?>">
+                                                    <button type="submit" class="btn btn-sm btn-danger rounded-pill px-2" <?= $status === 'rejected' ? 'disabled' : '' ?> title="Từ chối">
+                                                        <i class="bi bi-x-circle"></i> Từ chối
+                                                    </button>
+                                                </form>
 
-                                            <form action="<?= $baseUrl ?>/admin/posts/publish" method="POST" class="d-inline">
-                                                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
-                                                <input type="hidden" name="id" value="<?= $postId ?>">
-                                                <button type="submit" class="btn btn-sm btn-primary rounded-pill px-2" <?= $status === 'published' ? 'disabled' : '' ?> title="Xuất bản">
-                                                    <i class="bi bi-upload"></i> Xuất bản
-                                                </button>
-                                            </form>
+                                                <form action="<?= $baseUrl ?>/admin/posts/publish" method="POST" class="d-inline">
+                                                    <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                    <input type="hidden" name="id" value="<?= $postId ?>">
+                                                    <button type="submit" class="btn btn-sm btn-primary rounded-pill px-2" <?= $status === 'published' ? 'disabled' : '' ?> title="Xuất bản">
+                                                        <i class="bi bi-upload"></i> Xuất bản
+                                                    </button>
+                                                </form>
 
-                                            <form action="<?= $baseUrl ?>/admin/posts/hide" method="POST" class="d-inline">
-                                                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
-                                                <input type="hidden" name="id" value="<?= $postId ?>">
-                                                <button type="submit" class="btn btn-sm btn-secondary rounded-pill px-2" <?= $status === 'hidden' ? 'disabled' : '' ?> title="Ẩn bài">
-                                                    <i class="bi bi-eye-slash"></i> Ẩn
-                                                </button>
-                                            </form>
+                                                <form action="<?= $baseUrl ?>/admin/posts/hide" method="POST" class="d-inline">
+                                                    <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                                    <input type="hidden" name="id" value="<?= $postId ?>">
+                                                    <button type="submit" class="btn btn-sm btn-secondary rounded-pill px-2" <?= $status === 'hidden' ? 'disabled' : '' ?> title="Ẩn bài">
+                                                        <i class="bi bi-eye-slash"></i> Ẩn
+                                                    </button>
+                                                </form>
+                                            <?php endif; ?>
 
                                             <?php if ($isOwner): ?>
                                                 <?php if ($status === 'draft' || $status === 'rejected'): ?>
@@ -196,6 +200,8 @@ $isModerator = in_array($currentRole, ['admin', 'editor', 'moderator'], true);
                                                         <i class="bi bi-trash"></i> Xóa
                                                     </button>
                                                 </form>
+                                            <?php elseif (!$isAdmin): ?>
+                                                <span class="text-muted small fst-italic">Chỉ tác giả</span>
                                             <?php endif; ?>
                                         </div>
                                     </td>
