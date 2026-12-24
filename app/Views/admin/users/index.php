@@ -10,8 +10,8 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3>Quản lý tài khoản (Admin)</h3>
         <div>
-            <a href="/nhom-3-lap-trinh-web/public/admin/users/create" class="btn btn-success">+ Thêm tài khoản</a>
-            <a href="/nhom-3-lap-trinh-web/public/" class="btn btn-secondary">Trang chủ</a>
+            <a href="/nhom3-lap-trinh-web/public/admin/users/create" class="btn btn-success">+ Thêm tài khoản</a>
+            <a href="/nhom3-lap-trinh-web/public/" class="btn btn-secondary">Trang chủ</a>
         </div>
     </div>
     <table class="table table-bordered table-striped bg-white">
@@ -29,7 +29,7 @@
                 <td><?= e($u['email']) ?></td>
                 <td><span class="badge bg-info text-dark"><?= e($u['role']) ?></span></td>
                 <td><?= $u['is_active'] ? '<span class="badge bg-success">Hoạt động</span>' : '<span class="badge bg-danger">Bị khóa</span>' ?></td>
-                <td><a href="/nhom-3-lap-trinh-web/public/admin/users/edit?id=<?= $u['id'] ?>" class="btn btn-sm btn-warning">Sửa</a></td>
+                <td><a href="/nhom3-lap-trinh-web/public/admin/users/edit?id=<?= $u['id'] ?>" class="btn btn-sm btn-warning">Sửa</a></td>
             </tr>
             <?php endforeach; ?>
         </tbody>

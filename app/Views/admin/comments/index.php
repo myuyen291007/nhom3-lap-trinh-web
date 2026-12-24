@@ -10,7 +10,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3>Kiểm duyệt bình luận (TV4)</h3>
 <<<<<<< HEAD
-        <a href="/nhom-3-lap-trinh-web/public/" class="btn btn-secondary btn-sm">Trang chủ</a>
+        <a href="/nhom3-lap-trinh-web/public/" class="btn btn-secondary btn-sm">Trang chủ</a>
 =======
         <a href="/nhom3-lap-trinh-web/public/" class="btn btn-secondary btn-sm">Trang chủ</a>
 >>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
@@ -20,7 +20,7 @@
         <div class="card-body">
             <h5 class="card-title mb-3">Gửi bình luận</h5>
 <<<<<<< HEAD
-            <form method="POST" action="/nhom-3-lap-trinh-web/public/comments/store" class="row g-2">
+            <form method="POST" action="/nhom3-lap-trinh-web/public/comments/store" class="row g-2">
 =======
             <form method="POST" action="/nhom3-lap-trinh-web/public/comments/store" class="row g-2">
 >>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
@@ -58,7 +58,7 @@
                         <td><?= htmlspecialchars($article['status'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td>
 <<<<<<< HEAD
-                            <form method="POST" action="/nhom-3-lap-trinh-web/public/admin/articles/moderate" class="d-flex gap-1 flex-wrap">
+                            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/articles/moderate" class="d-flex gap-1 flex-wrap">
 =======
                             <form method="POST" action="/nhom3-lap-trinh-web/public/admin/articles/moderate" class="d-flex gap-1 flex-wrap">
 >>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
@@ -111,7 +111,7 @@
                         </td>
                         <td>
 <<<<<<< HEAD
-                            <form method="POST" action="/nhom-3-lap-trinh-web/public/admin/comments/status" class="d-inline">
+                            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/status" class="d-inline">
 =======
                             <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/status" class="d-inline">
 >>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
@@ -121,7 +121,7 @@
                                 <button class="btn btn-success btn-sm">Duyệt</button>
                             </form>
 <<<<<<< HEAD
-                            <form method="POST" action="/nhom-3-lap-trinh-web/public/admin/comments/status" class="d-inline">
+                            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/status" class="d-inline">
 =======
                             <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/status" class="d-inline">
 >>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
@@ -131,7 +131,7 @@
                                 <button class="btn btn-warning btn-sm">Ẩn</button>
                             </form>
 <<<<<<< HEAD
-                            <form method="POST" action="/nhom-3-lap-trinh-web/public/admin/comments/delete" class="d-inline"
+                            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/delete" class="d-inline"
 =======
                             <form method="POST" action="/nhom3-lap-trinh-web/public/admin/comments/delete" class="d-inline"
 >>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f

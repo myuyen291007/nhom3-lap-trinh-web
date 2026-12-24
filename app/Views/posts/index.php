@@ -10,8 +10,8 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3>Bài viết của tôi</h3>
         <div>
-            <a href="/nhom-3-lap-trinh-web/public/posts/create" class="btn btn-success">+ Viết bài mới</a>
-            <a href="/nhom-3-lap-trinh-web/public/" class="btn btn-secondary">Trang chủ</a>
+            <a href="/nhom3-lap-trinh-web/public/posts/create" class="btn btn-success">+ Viết bài mới</a>
+            <a href="/nhom3-lap-trinh-web/public/" class="btn btn-secondary">Trang chủ</a>
         </div>
     </div>
 
@@ -35,7 +35,7 @@
                     <td><?= (int)$p['id'] ?></td>
                     <td>
                         <?php if (!empty($p['thumbnail'])): ?>
-                            <img src="/nhom-3-lap-trinh-web/public/<?= e($p['thumbnail']) ?>" width="60" class="rounded">
+                            <img src="/nhom3-lap-trinh-web/public/<?= e($p['thumbnail']) ?>" width="60" class="rounded">
                         <?php else: ?>
                             <span class="text-muted">Không có</span>
                         <?php endif; ?>
@@ -44,8 +44,8 @@
                     <td><?= e($p['category_name'] ?? 'Chưa phân loại') ?></td>
                     <td><span class="badge bg-info text-dark"><?= e($p['status']) ?></span></td>
                     <td class="d-flex gap-1">
-                        <a href="/nhom-3-lap-trinh-web/public/posts/edit?id=<?= (int)$p['id'] ?>" class="btn btn-warning btn-sm">Sửa</a>
-                        <form method="POST" action="/nhom-3-lap-trinh-web/public/posts/delete" onsubmit="return confirm('Xóa bài viết này?')">
+                        <a href="/nhom3-lap-trinh-web/public/posts/edit?id=<?= (int)$p['id'] ?>" class="btn btn-warning btn-sm">Sửa</a>
+                        <form method="POST" action="/nhom3-lap-trinh-web/public/posts/delete" onsubmit="return confirm('Xóa bài viết này?')">
                             <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                             <input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
                             <button type="submit" class="btn btn-danger btn-sm">Xóa</button>

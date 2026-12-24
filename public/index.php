@@ -14,16 +14,6 @@ $router->get('/', function() {
     if (Auth::check()) {
         $u = Auth::user();
         echo "<p>Xin chào, <b>" . e($u['full_name']) . "</b> (Quyền: " . e($u['role']) . ")</p>";
-<<<<<<< HEAD
-        echo "<a href='/nhom-3-lap-trinh-web/public/profile'>Thông tin cá nhân</a> | ";
-        echo "<a href='/nhom-3-lap-trinh-web/public/posts'>Quản lý bài viết</a> | ";
-        if ($u['role'] === 'admin') {
-            echo "<a href='/nhom-3-lap-trinh-web/public/admin/users'>Quản lý tài khoản</a> | ";
-        }
-        echo "<a href='/nhom-3-lap-trinh-web/public/logout'>Đăng xuất</a>";
-    } else {
-        echo "<a href='/nhom-3-lap-trinh-web/public/login'>Đăng nhập</a> | <a href='/nhom-3-lap-trinh-web/public/register'>Đăng ký</a>";
-=======
         echo "<a href='/nhom3-lap-trinh-web/public/profile'>Thông tin cá nhân</a> | ";
         echo "<a href='/nhom3-lap-trinh-web/public/posts'>Quản lý bài viết</a> | ";
         if ($u['role'] === 'admin') {
@@ -32,7 +22,6 @@ $router->get('/', function() {
         echo "<a href='/nhom3-lap-trinh-web/public/logout'>Đăng xuất</a>";
     } else {
         echo "<a href='/nhom3-lap-trinh-web/public/login'>Đăng nhập</a> | <a href='/nhom3-lap-trinh-web/public/register'>Đăng ký</a>";
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
     }
 });
 

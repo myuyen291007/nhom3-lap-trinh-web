@@ -16,7 +16,7 @@
             <?php if (!empty($success)): ?>
                 <div class="alert alert-success"><?= e($success) ?></div>
             <?php endif; ?>
-            <form method="POST" action="/nhom-3-lap-trinh-web/public/login">
+            <form method="POST" action="/nhom3-lap-trinh-web/public/login">
                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 <div class="mb-3">
                     <label class="form-label">Tên đăng nhập hoặc Email</label>
@@ -28,7 +28,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
             </form>
-            <p class="text-center mt-3 mb-0">Chưa có tài khoản? <a href="/nhom-3-lap-trinh-web/public/register">Đăng ký</a></p>
+            <p class="text-center mt-3 mb-0">Chưa có tài khoản? <a href="/nhom3-lap-trinh-web/public/register">Đăng ký</a></p>
         </div>
     </div>
 </div>
