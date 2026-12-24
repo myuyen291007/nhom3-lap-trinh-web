@@ -3,6 +3,7 @@ class Post
 {
     private PDO $pdo;
     private ?string $authorColumnCache = null;
+    private ?string $imageColumnCache = null;
 
     public function __construct(PDO $pdo)
     {
@@ -85,6 +86,8 @@ class Post
             $authorId = (int)($data['author_id'] ?? $data['user_id'] ?? 0);
             $hasTagsColumn = $this->hasArticlesTagsColumn();
             $hasSlugColumn = $this->hasArticlesSlugColumn();
+            $imageCol = $this->getImageColumn();
+            $status = $this->normalizeAuthorStatus((string)($data['status'] ?? 'draft'));
 
             $columns = [$authorCol, 'category_id', 'title', 'summary', 'content'];
             $params = [
@@ -103,10 +106,12 @@ class Post
                 $columns[] = 'tags';
                 $params[] = $data['tags'] ?? '';
             }
-            $columns[] = 'image';
-            $params[] = $data['image'];
+            if ($imageCol !== null) {
+                $columns[] = $imageCol;
+                $params[] = $data['image'] ?? null;
+            }
             $columns[] = 'status';
-            $params[] = 'pending';
+            $params[] = $status;
 
             $placeholders = implode(', ', array_fill(0, count($columns), '?'));
             $sql = 'INSERT INTO articles (' . implode(', ', $columns) . ") VALUES ({$placeholders})";
@@ -129,6 +134,7 @@ class Post
         $this->pdo->beginTransaction();
         try {
             $hasTagsColumn = $this->hasArticlesTagsColumn();
+            $imageCol = $this->getImageColumn();
             $set = [
                 'category_id = ?',
                 'title = ?',
@@ -146,8 +152,14 @@ class Post
                 $set[] = 'tags = ?';
                 $params[] = $data['tags'] ?? '';
             }
-            $set[] = 'image = ?';
-            $params[] = $data['image'];
+            if (!empty($data['status'])) {
+                $set[] = 'status = ?';
+                $params[] = $this->normalizeAuthorStatus((string)$data['status']);
+            }
+            if ($imageCol !== null) {
+                $set[] = "{$imageCol} = ?";
+                $params[] = $data['image'] ?? null;
+            }
             $params[] = $id;
 
             $sql = 'UPDATE articles SET ' . implode(', ', $set) . ' WHERE id = ?';
@@ -164,10 +176,23 @@ class Post
         }
     }
 
+    public function submitForReview(int $id): bool
+    {
+        $stmt = $this->pdo->prepare(
+            "UPDATE articles SET status = 'pending' WHERE id = ? AND status IN ('draft', 'rejected')"
+        );
+        return $stmt->execute([$id]);
+    }
+
     public function delete(int $id): bool
     {
         $stmt = $this->pdo->prepare('DELETE FROM articles WHERE id = ?');
         return $stmt->execute([$id]);
+    }
+
+    private function normalizeAuthorStatus(string $status): string
+    {
+        return in_array($status, ['draft', 'pending'], true) ? $status : 'draft';
     }
 
     private function getAuthorColumn(): string
@@ -181,9 +206,33 @@ class Post
                 return $this->authorColumnCache = 'author_id';
             }
         } catch (Throwable $e) {
-            // Bỏ qua và thử cột dự phòng
+            // Dự phòng user_id
         }
         return $this->authorColumnCache = 'user_id';
+    }
+
+    private function getImageColumn(): ?string
+    {
+        if ($this->imageColumnCache !== null) {
+            return $this->imageColumnCache === '' ? null : $this->imageColumnCache;
+        }
+
+        $candidates = ['image', 'thumbnail', 'featured_image', 'cover_image', 'image_url'];
+        try {
+            $stmt = $this->pdo->prepare('SHOW COLUMNS FROM articles LIKE ?');
+            foreach ($candidates as $col) {
+                $stmt->execute([$col]);
+                if ($stmt->fetch()) {
+                    $this->imageColumnCache = $col;
+                    return $col;
+                }
+            }
+        } catch (Throwable $e) {
+            // Bỏ qua nếu không đọc được schema
+        }
+
+        $this->imageColumnCache = '';
+        return null;
     }
 
     private function mergeTagsColumn(array $rows): array
@@ -253,7 +302,7 @@ class Post
                 }
             }
         } catch (Throwable $e) {
-            // Bỏ qua nếu schema nhóm không dùng bảng tags / article_tags
+            // Bỏ qua nếu schema không có bảng tags / article_tags
         }
     }
 

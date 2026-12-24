@@ -1,5 +1,6 @@
 <?php
 $baseUrl = '/nhom3-lap-trinh-web/public';
+$currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user_id'] ?? 0);
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -10,72 +11,19 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <style>
-        body {
-            background-color: #f4f6fb;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            color: #1e293b;
-        }
-        .topbar {
-            background: #ffffff;
-            border-bottom: 1px solid #e5e9f2;
-            padding: 12px 0;
-        }
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            background: #0d6efd;
-            color: #fff;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-        }
-        .nav-pill-custom {
-            border-radius: 999px;
-            padding: 6px 16px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #334155;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .nav-pill-custom:hover {
-            background: #e8f0fe;
-            color: #0d6efd;
-        }
-        .nav-pill-custom.active {
-            background: #0d6efd;
-            color: #ffffff;
-        }
-        .card-modern {
-            background: #ffffff;
-            border: 1px solid #e5e9f2;
-            border-radius: 16px;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-        }
-        .section-title {
-            border-left: 4px solid #0d6efd;
-            padding-left: 12px;
-            font-weight: 700;
-            color: #0f172a;
-        }
-        .thumb-img {
-            width: 72px;
-            height: 48px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-        }
-        .btn-pill {
-            border-radius: 999px;
-            padding: 6px 18px;
-            font-weight: 500;
-        }
+        body { background-color: #f4f6fb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1e293b; }
+        .topbar { background: #fff; border-bottom: 1px solid #e5e9f2; padding: 12px 0; }
+        .brand-icon { width: 40px; height: 40px; background: #0d6efd; color: #fff; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+        .nav-pill-custom { border-radius: 999px; padding: 6px 16px; font-size: 0.9rem; font-weight: 500; color: #334155; text-decoration: none; transition: all 0.2s; }
+        .nav-pill-custom:hover { background: #e8f0fe; color: #0d6efd; }
+        .nav-pill-custom.active { background: #0d6efd; color: #fff; }
+        .card-modern { background: #fff; border: 1px solid #e5e9f2; border-radius: 16px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
+        .section-title { border-left: 4px solid #0d6efd; padding-left: 12px; font-weight: 700; color: #0f172a; }
+        .thumb-img { width: 72px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .btn-pill { border-radius: 999px; padding: 6px 18px; font-weight: 500; }
     </style>
 </head>
 <body>
-
     <header class="topbar mb-4">
         <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
             <a href="<?= $baseUrl ?>/" class="d-flex align-items-center gap-2 text-decoration-none">
@@ -85,7 +33,6 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                     <small class="text-muted" style="font-size: 0.72rem;">Kết nối tri thức - Lan tỏa thông tin</small>
                 </div>
             </a>
-
             <nav class="d-flex flex-wrap align-items-center gap-2">
                 <a href="<?= $baseUrl ?>/" class="nav-pill-custom"><i class="bi bi-house-door me-1"></i>Trang chủ</a>
                 <a href="<?= $baseUrl ?>/posts" class="nav-pill-custom active"><i class="bi bi-file-earmark-text me-1"></i>Quản lý bài viết</a>
@@ -120,8 +67,8 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                             <th class="ps-4" style="width: 60px;">ID</th>
                             <th style="width: 96px;">Ảnh</th>
                             <th>Tiêu đề, Tóm tắt &amp; Tags</th>
-                            <th style="width: 140px;">Trạng thái</th>
-                            <th class="text-end pe-4" style="width: 180px;">Hành động</th>
+                            <th style="width: 145px;">Trạng thái</th>
+                            <th class="text-end pe-4" style="width: 245px;">Hành động</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -134,11 +81,23 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                             </tr>
                         <?php else: ?>
                             <?php foreach ($posts as $post): ?>
+                                <?php
+                                    $status = $post['status'] ?? 'draft';
+                                    $ownerId = (int)($post['author_id'] ?? $post['user_id'] ?? 0);
+                                    $isOwner = ($ownerId > 0 && $ownerId === $currentUserId);
+                                    $thumb = '';
+                                    foreach (['image', 'thumbnail', 'featured_image', 'cover_image', 'image_url'] as $col) {
+                                        if (!empty($post[$col])) {
+                                            $thumb = basename((string)$post[$col]);
+                                            break;
+                                        }
+                                    }
+                                ?>
                                 <tr>
                                     <td class="ps-4 fw-semibold text-muted">#<?= (int)$post['id'] ?></td>
                                     <td>
-                                        <?php if (!empty($post['image'])): ?>
-                                            <img src="<?= $baseUrl ?>/uploads/<?= htmlspecialchars(basename((string)$post['image'])) ?>" alt="Ảnh bài viết" class="thumb-img">
+                                        <?php if ($thumb !== ''): ?>
+                                            <img src="<?= $baseUrl ?>/uploads/<?= htmlspecialchars($thumb) ?>" alt="Ảnh bài viết" class="thumb-img">
                                         <?php else: ?>
                                             <div class="thumb-img bg-light d-flex align-items-center justify-content-center text-muted">
                                                 <i class="bi bi-image"></i>
@@ -163,34 +122,40 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                                         <?php endif; ?>
                                     </td>
                                     <td>
-                                        <?php
-                                            $status = $post['status'] ?? 'pending';
-                                            if ($status === 'published' || $status === 'approved'):
-                                        ?>
-                                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">
-                                                Đã duyệt
-                                            </span>
+                                        <?php if ($status === 'published' || $status === 'approved'): ?>
+                                            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">Đã duyệt</span>
                                         <?php elseif ($status === 'rejected'): ?>
-                                            <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle px-3 py-2">
-                                                Từ chối
-                                            </span>
+                                            <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle px-3 py-2">Từ chối</span>
+                                        <?php elseif ($status === 'draft'): ?>
+                                            <span class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-2">Bản nháp</span>
                                         <?php else: ?>
-                                            <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">
-                                                Chờ duyệt
-                                            </span>
+                                            <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">Chờ duyệt</span>
                                         <?php endif; ?>
                                     </td>
                                     <td class="text-end pe-4">
-                                        <a href="<?= $baseUrl ?>/posts/edit?id=<?= (int)$post['id'] ?>" class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1">
-                                            <i class="bi bi-pencil-square"></i> Sửa
-                                        </a>
-                                        <form action="<?= $baseUrl ?>/posts/delete" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa bài viết này?');">
-                                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
-                                            <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
-                                                <i class="bi bi-trash"></i> Xóa
-                                            </button>
-                                        </form>
+                                        <?php if ($isOwner): ?>
+                                            <?php if ($status === 'draft' || $status === 'rejected'): ?>
+                                                <form action="<?= $baseUrl ?>/posts/submit" method="POST" class="d-inline me-1">
+                                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                                                    <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
+                                                    <button type="submit" class="btn btn-sm btn-success rounded-pill px-2.5">
+                                                        <i class="bi bi-send"></i> Gửi
+                                                    </button>
+                                                </form>
+                                            <?php endif; ?>
+                                            <a href="<?= $baseUrl ?>/posts/edit?id=<?= (int)$post['id'] ?>" class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1">
+                                                <i class="bi bi-pencil-square"></i> Sửa
+                                            </a>
+                                            <form action="<?= $baseUrl ?>/posts/delete" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa bài viết này?');">
+                                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
+                                                <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                                    <i class="bi bi-trash"></i> Xóa
+                                                </button>
+                                            </form>
+                                        <?php else: ?>
+                                            <span class="text-muted small fst-italic">Chỉ tác giả</span>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

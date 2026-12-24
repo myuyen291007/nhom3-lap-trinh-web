@@ -38,6 +38,7 @@ $router->get('/posts/create', ['PostController', 'create']);
 $router->post('/posts/store', ['PostController', 'store']);
 $router->get('/posts/edit', ['PostController', 'edit']);
 $router->post('/posts/update', ['PostController', 'update']);
+$router->post('/posts/submit', ['PostController', 'submit']);
 $router->post('/posts/delete', ['PostController', 'delete']);
 
 require_once __DIR__ . '/../app/Models/CommentModel.php';

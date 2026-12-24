@@ -4,7 +4,7 @@ require_once __DIR__ . '/../Models/Post.php';
 class PostController
 {
     private Post $postModel;
-    private string $baseUrl = '///nhom3-lap-trinh-web/public//public//public';
+    private string $baseUrl = '/nhom3-lap-trinh-web/public';
 
     public function __construct(?PDO $pdo = null)
     {
@@ -26,11 +26,12 @@ class PostController
     public function index(): void
     {
         $user = $this->requireAuth();
-        $posts = $this->postModel->getByUser((int)$user['id'], $user['role'] ?? 'author');
+        $userId = $this->currentUserId($user);
+        $posts = $this->postModel->getByUser($userId, (string)($user['role'] ?? 'author'));
 
         $this->render('posts/index', [
             'posts' => $posts,
-            'user'  => $user,
+            'user'  => array_merge($user, ['id' => $userId]),
         ]);
     }
 
@@ -51,6 +52,7 @@ class PostController
         $this->verifyCsrf();
 
         $data = $this->collectInput();
+        $statusAction = $this->resolveStatusAction();
         $errors = $this->validateInput($data);
 
         $upload = $this->handleUpload($_FILES['image'] ?? null);
@@ -62,6 +64,7 @@ class PostController
             if (!empty($upload['filename'])) {
                 $this->deleteUploadFile($upload['filename']);
             }
+            $data['status'] = $statusAction;
             $this->render('posts/form', [
                 'post'       => [],
                 'old'        => $data,
@@ -71,11 +74,16 @@ class PostController
             return;
         }
 
-        $data['user_id'] = (int)$user['id'];
-        $data['image'] = $upload['filename'];
+        $userId = $this->currentUserId($user);
+        $data['author_id'] = $userId;
+        $data['user_id']   = $userId;
+        $data['image']     = $upload['filename'];
+        $data['status']    = $statusAction;
 
         $this->postModel->create($data);
-        $_SESSION['success'] = 'Đã tạo bài viết thành công và gửi chờ duyệt.';
+        $_SESSION['success'] = $statusAction === 'pending'
+            ? 'Đã gửi bài viết chờ duyệt!'
+            : 'Đã lưu bài viết dưới dạng nháp!';
         $this->redirect('/posts');
     }
 
@@ -112,6 +120,7 @@ class PostController
         }
 
         $data = $this->collectInput();
+        $statusAction = $this->resolveStatusAction();
         $errors = $this->validateInput($data);
 
         $upload = $this->handleUpload($_FILES['image'] ?? null);
@@ -123,6 +132,7 @@ class PostController
             if (!empty($upload['filename'])) {
                 $this->deleteUploadFile($upload['filename']);
             }
+            $data['status'] = $statusAction;
             $this->render('posts/form', [
                 'post'       => $post,
                 'old'        => $data,
@@ -132,12 +142,9 @@ class PostController
             return;
         }
 
-        $oldImage = $post['image'] ?? null;
-        if (!empty($upload['filename'])) {
-            $data['image'] = $upload['filename'];
-        } else {
-            $data['image'] = $oldImage;
-        }
+        $oldImage = $this->extractImageFilename($post);
+        $data['image'] = !empty($upload['filename']) ? $upload['filename'] : $oldImage;
+        $data['status'] = $statusAction;
 
         $this->postModel->update($id, $data);
 
@@ -145,7 +152,27 @@ class PostController
             $this->deleteUploadFile($oldImage);
         }
 
-        $_SESSION['success'] = 'Đã cập nhật bài viết thành công.';
+        $_SESSION['success'] = $statusAction === 'pending'
+            ? 'Đã cập nhật và gửi bài viết chờ duyệt!'
+            : 'Đã cập nhật bản nháp thành công!';
+        $this->redirect('/posts');
+    }
+
+    public function submit(): void
+    {
+        $user = $this->requireAuth();
+        $this->verifyCsrf();
+
+        $id = (int)($_POST['id'] ?? 0);
+        $post = $this->postModel->findById($id);
+
+        if (!$post || !$this->canManagePost($post, $user)) {
+            http_response_code(403);
+            exit('Bạn không có quyền gửi duyệt bài viết này.');
+        }
+
+        $this->postModel->submitForReview($id);
+        $_SESSION['success'] = 'Đã gửi bài viết chờ duyệt!';
         $this->redirect('/posts');
     }
 
@@ -162,13 +189,30 @@ class PostController
             exit('Bạn không có quyền xóa bài viết này.');
         }
 
+        $oldImage = $this->extractImageFilename($post);
         $this->postModel->delete($id);
-        if (!empty($post['image'])) {
-            $this->deleteUploadFile((string)$post['image']);
+        if ($oldImage !== null) {
+            $this->deleteUploadFile($oldImage);
         }
 
         $_SESSION['success'] = 'Đã xóa bài viết.';
         $this->redirect('/posts');
+    }
+
+    private function extractImageFilename(array $post): ?string
+    {
+        foreach (['image', 'thumbnail', 'featured_image', 'cover_image', 'image_url'] as $col) {
+            if (!empty($post[$col])) {
+                return basename((string)$post[$col]);
+            }
+        }
+        return null;
+    }
+
+    private function resolveStatusAction(): string
+    {
+        $raw = strtolower(trim((string)($_POST['status_action'] ?? $_POST['status'] ?? 'draft')));
+        return in_array($raw, ['pending', 'submit'], true) ? 'pending' : 'draft';
     }
 
     private function collectInput(): array
@@ -288,21 +332,30 @@ class PostController
         }
     }
 
+    private function currentUserId(array $user): int
+    {
+        return (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user_id'] ?? 0);
+    }
+
     private function requireAuth(): array
     {
         if (!empty($_SESSION['user']) && is_array($_SESSION['user'])) {
             return $_SESSION['user'];
+        }
+        if (!empty($_SESSION['user_id'])) {
+            return [
+                'id'   => (int)$_SESSION['user_id'],
+                'role' => (string)($_SESSION['role'] ?? 'author'),
+            ];
         }
         $this->redirect('/login');
     }
 
     private function canManagePost(array $post, array $user): bool
     {
-        $role = $user['role'] ?? 'author';
-        if (in_array($role, ['admin', 'moderator', 'editor'], true)) {
-            return true;
-        }
-        return (int)($post['user_id'] ?? 0) === (int)($user['id'] ?? 0);
+        $ownerId = (int)($post['author_id'] ?? $post['user_id'] ?? 0);
+        $currentUserId = $this->currentUserId($user);
+        return $ownerId > 0 && $ownerId === $currentUserId;
     }
 
     private function render(string $view, array $params = []): void
@@ -318,7 +371,8 @@ class PostController
 
     private function redirect(string $path): void
     {
-        header('Location: ' . $this->baseUrl . $path);
+        $cleanPath = ltrim($path, '/');
+        header('Location: ' . $this->baseUrl . ($cleanPath === '' ? '/' : '/' . $cleanPath));
         exit;
     }
 }
