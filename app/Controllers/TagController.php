@@ -1,5 +1,5 @@
-<?php
-// Thành viên 2: Controller quản lý Thẻ (Tags)
+﻿<?php
+// ThÃ nh viÃªn 2: Controller quáº£n lÃ½ Tháº» (Tags)
 require_once __DIR__ . '/../Models/TagModel.php';
 require_once __DIR__ . '/../core/Auth.php';
 require_once __DIR__ . '/../core/Helpers.php';
@@ -33,25 +33,22 @@ class TagController {
         $slug = createSlug($name);
 
         if ($name === '') {
-            $error = 'Tên thẻ không được để trống.';
+            $error = 'TÃªn tháº» khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.';
             $tag = ['name' => $name];
             require __DIR__ . '/../Views/admin/tags/form.php';
             return;
         }
 
         if ($this->tagModel->slugExists($slug)) {
-            $error = 'Thẻ này đã tồn tại (trùng slug).';
+            $error = 'Tháº» nÃ y Ä‘Ã£ tá»“n táº¡i (trÃ¹ng slug).';
             $tag = ['name' => $name];
             require __DIR__ . '/../Views/admin/tags/form.php';
             return;
         }
 
         $this->tagModel->create($name, $slug);
-<<<<<<< HEAD
         header('Location: /nhom-3-lap-trinh-web/public/admin/tags');
-=======
         header('Location: /nhom3-lap-trinh-web/public/admin/tags');
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
         exit;
     }
 
@@ -60,7 +57,7 @@ class TagController {
         $id = (int) ($_GET['id'] ?? 0);
         $tag = $this->tagModel->findById($id);
         if (!$tag) {
-            die('Không tìm thấy thẻ.');
+            die('KhÃ´ng tÃ¬m tháº¥y tháº».');
         }
         $error = '';
         require __DIR__ . '/../Views/admin/tags/form.php';
@@ -75,25 +72,22 @@ class TagController {
         $slug = createSlug($name);
 
         if ($name === '') {
-            $error = 'Tên thẻ không được để trống.';
+            $error = 'TÃªn tháº» khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.';
             $tag = ['id' => $id, 'name' => $name];
             require __DIR__ . '/../Views/admin/tags/form.php';
             return;
         }
 
         if ($this->tagModel->slugExists($slug, $id)) {
-            $error = 'Tên thẻ này đã trùng với thẻ khác.';
+            $error = 'TÃªn tháº» nÃ y Ä‘Ã£ trÃ¹ng vá»›i tháº» khÃ¡c.';
             $tag = ['id' => $id, 'name' => $name];
             require __DIR__ . '/../Views/admin/tags/form.php';
             return;
         }
 
         $this->tagModel->update($id, $name, $slug);
-<<<<<<< HEAD
         header('Location: /nhom-3-lap-trinh-web/public/admin/tags');
-=======
         header('Location: /nhom3-lap-trinh-web/public/admin/tags');
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
         exit;
     }
 
@@ -105,11 +99,8 @@ class TagController {
         if ($id > 0) {
             $this->tagModel->delete($id);
         }
-<<<<<<< HEAD
         header('Location: /nhom-3-lap-trinh-web/public/admin/tags');
-=======
         header('Location: /nhom3-lap-trinh-web/public/admin/tags');
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
         exit;
     }
 }

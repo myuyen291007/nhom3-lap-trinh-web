@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/../Models/CategoryModel.php';
 require_once __DIR__ . '/../core/Auth.php';
 require_once __DIR__ . '/../core/Helpers.php';
@@ -11,14 +11,14 @@ class CategoryController {
         $this->categoryModel = new CategoryModel($pdo);
     }
 
-    // Danh sách danh mục
+    // Danh sÃ¡ch danh má»¥c
     public function index(): void {
         Auth::requireRole(['admin']);
         $categories = $this->categoryModel->getAll();
         require __DIR__ . '/../Views/admin/categories/index.php';
     }
 
-    // Hiển thị form thêm mới
+    // Hiá»ƒn thá»‹ form thÃªm má»›i
     public function createForm(): void {
         Auth::requireRole(['admin']);
         $category = null;
@@ -26,7 +26,7 @@ class CategoryController {
         require __DIR__ . '/../Views/admin/categories/form.php';
     }
 
-    // Xử lý thêm danh mục
+    // Xá»­ lÃ½ thÃªm danh má»¥c
     public function store(): void {
         Auth::requireRole(['admin']);
         Auth::verifyCsrf($_POST['csrf_token'] ?? '');
@@ -36,41 +36,38 @@ class CategoryController {
         $slug = createSlug($name);
 
         if ($name === '') {
-            $error = 'Tên danh mục không được để trống.';
+            $error = 'TÃªn danh má»¥c khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.';
             $category = ['name' => $name, 'description' => $description];
             require __DIR__ . '/../Views/admin/categories/form.php';
             return;
         }
 
         if ($this->categoryModel->slugExists($slug)) {
-            $error = 'Danh mục này đã tồn tại (trùng slug).';
+            $error = 'Danh má»¥c nÃ y Ä‘Ã£ tá»“n táº¡i (trÃ¹ng slug).';
             $category = ['name' => $name, 'description' => $description];
             require __DIR__ . '/../Views/admin/categories/form.php';
             return;
         }
 
         $this->categoryModel->create($name, $slug, $description);
-<<<<<<< HEAD
         header('Location: /nhom-3-lap-trinh-web/public/admin/categories');
-=======
         header('Location: /nhom3-lap-trinh-web/public/admin/categories');
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
         exit;
     }
 
-    // Hiển thị form sửa
+    // Hiá»ƒn thá»‹ form sá»­a
     public function editForm(): void {
         Auth::requireRole(['admin']);
         $id = (int) ($_GET['id'] ?? 0);
         $category = $this->categoryModel->findById($id);
         if (!$category) {
-            die('Không tìm thấy danh mục.');
+            die('KhÃ´ng tÃ¬m tháº¥y danh má»¥c.');
         }
         $error = '';
         require __DIR__ . '/../Views/admin/categories/form.php';
     }
 
-    // Xử lý cập nhật danh mục
+    // Xá»­ lÃ½ cáº­p nháº­t danh má»¥c
     public function update(): void {
         Auth::requireRole(['admin']);
         Auth::verifyCsrf($_POST['csrf_token'] ?? '');
@@ -81,29 +78,26 @@ class CategoryController {
         $slug = createSlug($name);
 
         if ($name === '') {
-            $error = 'Tên danh mục không được để trống.';
+            $error = 'TÃªn danh má»¥c khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.';
             $category = ['id' => $id, 'name' => $name, 'description' => $description];
             require __DIR__ . '/../Views/admin/categories/form.php';
             return;
         }
 
         if ($this->categoryModel->slugExists($slug, $id)) {
-            $error = 'Tên danh mục này đã trùng với danh mục khác.';
+            $error = 'TÃªn danh má»¥c nÃ y Ä‘Ã£ trÃ¹ng vá»›i danh má»¥c khÃ¡c.';
             $category = ['id' => $id, 'name' => $name, 'description' => $description];
             require __DIR__ . '/../Views/admin/categories/form.php';
             return;
         }
 
         $this->categoryModel->update($id, $name, $slug, $description);
-<<<<<<< HEAD
         header('Location: /nhom-3-lap-trinh-web/public/admin/categories');
-=======
         header('Location: /nhom3-lap-trinh-web/public/admin/categories');
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
         exit;
     }
 
-    // Xử lý xóa danh mục
+    // Xá»­ lÃ½ xÃ³a danh má»¥c
     public function delete(): void {
         Auth::requireRole(['admin']);
         Auth::verifyCsrf($_POST['csrf_token'] ?? '');
@@ -112,11 +106,8 @@ class CategoryController {
         if ($id > 0) {
             $this->categoryModel->delete($id);
         }
-<<<<<<< HEAD
         header('Location: /nhom-3-lap-trinh-web/public/admin/categories');
-=======
         header('Location: /nhom3-lap-trinh-web/public/admin/categories');
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
         exit;
     }
 }
