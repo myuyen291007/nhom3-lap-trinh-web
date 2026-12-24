@@ -50,7 +50,11 @@ class CategoryController {
         }
 
         $this->categoryModel->create($name, $slug, $description);
+<<<<<<< HEAD
         header('Location: /nhom3-lap-trinh-web/public/admin/categories');
+=======
+        header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/categories');
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 
@@ -91,7 +95,11 @@ class CategoryController {
         }
 
         $this->categoryModel->update($id, $name, $slug, $description);
+<<<<<<< HEAD
         header('Location: /nhom3-lap-trinh-web/public/admin/categories');
+=======
+        header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/categories');
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 
@@ -104,7 +112,11 @@ class CategoryController {
         if ($id > 0) {
             $this->categoryModel->delete($id);
         }
+<<<<<<< HEAD
         header('Location: /nhom3-lap-trinh-web/public/admin/categories');
+=======
+        header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/categories');
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 }

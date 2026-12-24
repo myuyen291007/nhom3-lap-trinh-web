@@ -7,6 +7,7 @@ require_once __DIR__ . '/../app/core/Auth.php';
 require_once __DIR__ . '/../app/core/Helpers.php';
 require_once __DIR__ . '/../app/core/Router.php';
 require_once __DIR__ . '/../app/Controllers/PostController.php';
+require_once __DIR__ . '/../app/Controllers/HomeController.php';
 $router = new Router();
 
 $router->get('/', function() {
@@ -45,9 +46,9 @@ $router->get('/admin/dashboard', function() use ($pdo) {
 
 $router->get('/posts', ['PostController', 'index']);
 $router->get('/posts/create', ['PostController', 'create']);
-$router->post('/posts/create', ['PostController', 'create']);
+$router->post('/posts/store', ['PostController', 'store']);
 $router->get('/posts/edit', ['PostController', 'edit']);
-$router->post('/posts/edit', ['PostController', 'edit']);
+$router->post('/posts/update', ['PostController', 'update']);
 $router->post('/posts/delete', ['PostController', 'delete']);
 
 require_once __DIR__ . '/../app/Models/CommentModel.php';
@@ -73,13 +74,6 @@ $router->post('/admin/tags/store', ['TagController', 'store']);
 $router->get('/admin/tags/edit', ['TagController', 'editForm']);
 $router->post('/admin/tags/update', ['TagController', 'update']);
 $router->post('/admin/tags/delete', ['TagController', 'delete']);
-
-require_once __DIR__ . '/../app/Controllers/HomeController.php';
-
-$router->get('/', ['HomeController', 'index']);
-$router->get('/category', ['HomeController', 'category']);
-$router->get('/post', ['HomeController', 'detail']);
-$router->get('/search', ['HomeController', 'search']);
 
 $router->get('/admin/comments',          fn() => $moderationController->index());
 $router->post('/comments/store',         fn() => $moderationController->store());

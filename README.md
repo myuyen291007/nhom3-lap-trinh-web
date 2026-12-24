@@ -3,7 +3,11 @@ Hướng dẫn chạy dự án trên Local (XAMPP)
 1. Cài đặt XAMPP (hỗ trợ PHP 8.x và MySQL).
 2. Clone repository này vào thư mục `C:\xampp\htdocs\`:
    ```bash
+<<<<<<< HEAD
    git clone [https://github.com/myuyen291007/nhom3-lap-trinh-web.git]
+=======
+   git clone [https://github.com/myuyen291007//nhom3-lap-trinh-web/public/.git]
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
 # Phân công thành viên & Tiến độ thực hiện
 - TV1 [Nguyễn Mỹ Uyên - Trưởng nhóm] (myuyen291007): Dựng khung MVC, CSDL, Xác thực (Auth), Bảo mật CSRF/XSS và Quản lý tài khoản. Các file đã hoàn thiện: database/schema.sql, config/database.php, app/core/*, AuthController.php, UserController.php, UserModel.php, app/Views/auth/*, app/Views/admin/users/*.
 ## Ảnh minh chứng hoạt động

@@ -10,9 +10,13 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Thống kê hệ thống (TV5)</h2>
 <<<<<<< HEAD
+<<<<<<< HEAD
         <a href="/nhom3-lap-trinh-web/public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
 =======
-        <a href="/nhom3-lap-trinh-web/public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
+        <a href="//nhom3-lap-trinh-web/public//public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
+=======
+        <a href="///nhom3-lap-trinh-web/public//public//public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
 >>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
     </div>
 
@@ -55,9 +59,13 @@
         <div class="card-body">
             <h5 class="mb-3">Tìm kiếm bài viết</h5>
 <<<<<<< HEAD
+<<<<<<< HEAD
             <form method="GET" action="/nhom3-lap-trinh-web/public/admin/dashboard" class="d-flex gap-2 mb-3">
 =======
-            <form method="GET" action="/nhom3-lap-trinh-web/public/admin/dashboard" class="d-flex gap-2 mb-3">
+            <form method="GET" action="//nhom3-lap-trinh-web/public//public/admin/dashboard" class="d-flex gap-2 mb-3">
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
+=======
+            <form method="GET" action="///nhom3-lap-trinh-web/public//public//public/admin/dashboard" class="d-flex gap-2 mb-3">
 >>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
                 <input type="text" name="q" class="form-control" placeholder="Nhập tiêu đề bài viết..." value="<?= e($keyword) ?>">
                 <button type="submit" class="btn btn-primary">Tìm</button>

@@ -10,8 +10,13 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3>Quản lý tài khoản (Admin)</h3>
         <div>
+<<<<<<< HEAD
             <a href="/nhom3-lap-trinh-web/public/admin/users/create" class="btn btn-success">+ Thêm tài khoản</a>
             <a href="/nhom3-lap-trinh-web/public/" class="btn btn-secondary">Trang chủ</a>
+=======
+            <a href="//nhom3-lap-trinh-web/public//public/admin/users/create" class="btn btn-success">+ Thêm tài khoản</a>
+            <a href="//nhom3-lap-trinh-web/public//public/" class="btn btn-secondary">Trang chủ</a>
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         </div>
     </div>
     <table class="table table-bordered table-striped bg-white">
@@ -29,7 +34,11 @@
                 <td><?= e($u['email']) ?></td>
                 <td><span class="badge bg-info text-dark"><?= e($u['role']) ?></span></td>
                 <td><?= $u['is_active'] ? '<span class="badge bg-success">Hoạt động</span>' : '<span class="badge bg-danger">Bị khóa</span>' ?></td>
+<<<<<<< HEAD
                 <td><a href="/nhom3-lap-trinh-web/public/admin/users/edit?id=<?= $u['id'] ?>" class="btn btn-sm btn-warning">Sửa</a></td>
+=======
+                <td><a href="//nhom3-lap-trinh-web/public//public/admin/users/edit?id=<?= $u['id'] ?>" class="btn btn-sm btn-warning">Sửa</a></td>
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
             </tr>
             <?php endforeach; ?>
         </tbody>

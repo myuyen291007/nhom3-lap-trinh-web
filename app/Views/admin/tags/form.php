@@ -16,7 +16,15 @@
                 <div class="alert alert-danger"><?= e($error) ?></div>
             <?php endif; ?>
 
+<<<<<<< HEAD
             <form method="POST" action="/nhom3-lap-trinh-web/public/admin/tags/<?= $isEdit ? 'update' : 'store' ?>">
+=======
+<<<<<<< HEAD
+            <form method="POST" action="//nhom3-lap-trinh-web/public//public/admin/tags/<?= $isEdit ? 'update' : 'store' ?>">
+=======
+            <form method="POST" action="///nhom3-lap-trinh-web/public//public//public/admin/tags/<?= $isEdit ? 'update' : 'store' ?>">
+>>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 <?php if ($isEdit): ?>
                     <input type="hidden" name="id" value="<?= (int) $tag['id'] ?>">
@@ -28,7 +36,15 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary">Lưu thẻ</button>
+<<<<<<< HEAD
                 <a href="/nhom3-lap-trinh-web/public/admin/tags" class="btn btn-secondary">Hủy</a>
+=======
+<<<<<<< HEAD
+                <a href="//nhom3-lap-trinh-web/public//public/admin/tags" class="btn btn-secondary">Hủy</a>
+=======
+                <a href="///nhom3-lap-trinh-web/public//public//public/admin/tags" class="btn btn-secondary">Hủy</a>
+>>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
             </form>
         </div>
     </div>

@@ -40,7 +40,11 @@ class ModerationController {
     // Gửi bình luận (cho người dùng đã đăng nhập hoặc khách tùy route)
     public function storeComment(): void {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+<<<<<<< HEAD
             header('Location: /nhom3-lap-trinh-web/public/admin/comments');
+=======
+            header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/comments');
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
             exit;
         }
         $this->verifyCsrf();
@@ -53,7 +57,11 @@ class ModerationController {
             $this->model->createComment($articleId, $userId, $content);
         }
 
+<<<<<<< HEAD
         $redirect = $_POST['redirect_to'] ?? '/nhom3-lap-trinh-web/public/admin/comments';
+=======
+        $redirect = $_POST['redirect_to'] ?? '///nhom3-lap-trinh-web/public//public//public/admin/comments';
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         header('Location: ' . $redirect);
         exit;
     }
@@ -76,7 +84,11 @@ class ModerationController {
             $this->model->updateArticleStatus($articleId, $map[$action]);
         }
 
+<<<<<<< HEAD
         header('Location: /nhom3-lap-trinh-web/public/admin/comments');
+=======
+        header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/comments');
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 
@@ -98,7 +110,11 @@ class ModerationController {
             }
         }
 
+<<<<<<< HEAD
         header('Location: /nhom3-lap-trinh-web/public/admin/comments');
+=======
+        header('Location: ///nhom3-lap-trinh-web/public//public//public/admin/comments');
+>>>>>>> 71d363ac2e8d1616d7b2e7824bd27445f2beeb2e
         exit;
     }
 }
