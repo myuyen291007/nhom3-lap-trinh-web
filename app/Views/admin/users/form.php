@@ -10,7 +10,7 @@
     <div class="card shadow-sm">
         <div class="card-body p-4">
             <h3 class="mb-3"><?= $user ? 'Sửa' : 'Thêm' ?> tài khoản</h3>
-            <form method="POST" action="//nhom3-lap-trinh-web/public//public/admin/users/<?= $user ? 'update' : 'store' ?>">
+            <form method="POST" action="/nhom3-lap-trinh-web/public/admin/users/<?= $user ? 'update' : 'store' ?>">
                 <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 <?php if ($user): ?><input type="hidden" name="id" value="<?= $user['id'] ?>"><?php endif; ?>
                 <div class="mb-3">
@@ -42,7 +42,7 @@
                     <label class="form-check-label" for="active">Tài khoản đang hoạt động</label>
                 </div>
                 <button type="submit" class="btn btn-primary">Lưu lại</button>
-                <a href="//nhom3-lap-trinh-web/public//public/admin/users" class="btn btn-secondary">Hủy</a>
+                <a href="/nhom3-lap-trinh-web/public/admin/users" class="btn btn-secondary">Hủy</a>
             </form>
         </div>
     </div>

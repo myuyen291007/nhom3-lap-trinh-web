@@ -9,11 +9,7 @@
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Thống kê hệ thống (TV5)</h2>
-<<<<<<< HEAD
-        <a href="//nhom3-lap-trinh-web/public//public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
-=======
-        <a href="///nhom3-lap-trinh-web/public//public//public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
+        <a href="/nhom3-lap-trinh-web/public/admin/users" class="btn btn-secondary">Về Quản lý tài khoản</a>
     </div>
 
     <div class="row g-3 mb-4">
@@ -54,11 +50,7 @@
     <div class="card shadow-sm">
         <div class="card-body">
             <h5 class="mb-3">Tìm kiếm bài viết</h5>
-<<<<<<< HEAD
-            <form method="GET" action="//nhom3-lap-trinh-web/public//public/admin/dashboard" class="d-flex gap-2 mb-3">
-=======
-            <form method="GET" action="///nhom3-lap-trinh-web/public//public//public/admin/dashboard" class="d-flex gap-2 mb-3">
->>>>>>> c43f56111f4c484b73ce378b24bcf94a7747332f
+            <form method="GET" action="/nhom3-lap-trinh-web/public/admin/dashboard" class="d-flex gap-2 mb-3">
                 <input type="text" name="q" class="form-control" placeholder="Nhập tiêu đề bài viết..." value="<?= e($keyword) ?>">
                 <button type="submit" class="btn btn-primary">Tìm</button>
             </form>

@@ -4,13 +4,7 @@ function e($str) {
 }
 
 function redirect($path) {
-    $baseUrl = '/nhom3-lap-trinh-web/public';
-    $cleanPath = ltrim((string)$path, '/');
-    if ($cleanPath === '') {
-        header("Location: {$baseUrl}/");
-    } else {
-        header("Location: {$baseUrl}/{$cleanPath}");
-    }
+    header("Location: /nhom3-lap-trinh-web/public/" . ltrim($path, '/'));
     exit;
 }
 

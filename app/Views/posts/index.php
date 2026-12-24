@@ -96,8 +96,15 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
                                 <tr>
                                     <td class="ps-4 fw-semibold text-muted">#<?= (int)$post['id'] ?></td>
                                     <td>
+<<<<<<< HEAD
                                         <?php if ($thumb !== ''): ?>
                                             <img src="<?= $baseUrl ?>/uploads/<?= htmlspecialchars($thumb) ?>" alt="Ảnh bài viết" class="thumb-img">
+=======
+                                        <?php if (!empty($post['image'])): ?>
+                                            <img src="<?= $baseUrl ?>/uploads/<?= htmlspecialchars(basename((string)$post['image'])) ?>" alt="Ảnh bài viết" class="thumb-img">
+                                        <?php elseif (!empty($post['thumbnail'])): ?>
+                                            <img src="<?= $baseUrl ?>/<?= e($post['thumbnail']) ?>" alt="Ảnh bài viết" class="thumb-img">
+>>>>>>> 09871099da3fe89288dc8a0a07e07e2e957679fb
                                         <?php else: ?>
                                             <div class="thumb-img bg-light d-flex align-items-center justify-content-center text-muted">
                                                 <i class="bi bi-image"></i>
@@ -133,6 +140,7 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
                                         <?php endif; ?>
                                     </td>
                                     <td class="text-end pe-4">
+<<<<<<< HEAD
                                         <?php if ($isOwner): ?>
                                             <?php if ($status === 'draft' || $status === 'rejected'): ?>
                                                 <form action="<?= $baseUrl ?>/posts/submit" method="POST" class="d-inline me-1">
@@ -156,6 +164,18 @@ $currentUserId = (int)($user['id'] ?? $_SESSION['user']['id'] ?? $_SESSION['user
                                         <?php else: ?>
                                             <span class="text-muted small fst-italic">Chỉ tác giả</span>
                                         <?php endif; ?>
+=======
+                                        <a href="<?= $baseUrl ?>/posts/edit?id=<?= (int)$post['id'] ?>" class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1">
+                                            <i class="bi bi-pencil-square"></i> Sửa
+                                        </a>
+                                        <form action="<?= $baseUrl ?>/posts/delete" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa bài viết này?');">
+                                            <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
+                                            <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                                <i class="bi bi-trash"></i> Xóa
+                                            </button>
+                                        </form>
+>>>>>>> 09871099da3fe89288dc8a0a07e07e2e957679fb
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

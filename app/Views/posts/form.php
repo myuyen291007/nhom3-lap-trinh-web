@@ -132,7 +132,7 @@ foreach (['image', 'thumbnail', 'featured_image', 'cover_image', 'image_url'] as
                     <?php endif; ?>
                 </div>
 
-                <div class="mb-4">
+                <div class="mb-3">
                     <label for="image" class="form-label fw-semibold">Ảnh đại diện (JPG, PNG, WEBP - tối đa 2MB)</label>
                     <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp"
                            class="form-control <?= !empty($errors['image']) ? 'is-invalid' : '' ?>">
@@ -149,7 +149,20 @@ foreach (['image', 'thumbnail', 'featured_image', 'cover_image', 'image_url'] as
                     <?php endif; ?>
                 </div>
 
+<<<<<<< HEAD
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
+=======
+                <div class="mb-4">
+                    <label for="status" class="form-label fw-semibold">Trạng thái</label>
+                    <?php $currentStatus = $old['status'] ?? $post['status'] ?? 'draft'; ?>
+                    <select id="status" name="status" class="form-select">
+                        <option value="draft" <?= $currentStatus === 'draft' ? 'selected' : '' ?>>Bản nháp (draft)</option>
+                        <option value="pending" <?= $currentStatus === 'pending' ? 'selected' : '' ?>>Gửi duyệt (pending)</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+>>>>>>> 09871099da3fe89288dc8a0a07e07e2e957679fb
                     <a href="<?= $baseUrl ?>/posts" class="btn btn-light btn-pill border">Hủy</a>
                     <div class="d-flex flex-wrap gap-2">
                         <button type="submit" name="status_action" value="draft" class="btn btn-outline-secondary btn-pill">

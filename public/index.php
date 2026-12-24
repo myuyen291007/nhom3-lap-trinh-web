@@ -2,12 +2,14 @@
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
+
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../app/core/Auth.php';
 require_once __DIR__ . '/../app/core/Helpers.php';
 require_once __DIR__ . '/../app/core/Router.php';
 require_once __DIR__ . '/../app/Controllers/PostController.php';
 require_once __DIR__ . '/../app/Controllers/HomeController.php';
+
 $router = new Router();
 
 $router->get('/', ['HomeController', 'index']);
@@ -69,4 +71,5 @@ $router->get('/admin/comments',          fn() => $moderationController->index())
 $router->post('/comments/store',         fn() => $moderationController->store());
 $router->post('/admin/comments/status',  fn() => $moderationController->updateStatus());
 $router->post('/admin/comments/delete',  fn() => $moderationController->delete());
+
 $router->dispatch();
