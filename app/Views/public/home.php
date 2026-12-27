@@ -20,8 +20,8 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
 
 <header class="site-header sticky-top shadow-sm">
     <div class="container py-2">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <!-- LOGO -->
+        <!-- HÀNG 1: Logo + Menu -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
             <a href="<?= $baseUrl ?>/" class="d-flex align-items-center gap-2 text-decoration-none">
                 <span class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;">
                     <i class="bi bi-book-half fs-4"></i>
@@ -32,36 +32,22 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                 </div>
             </a>
 
-            <!-- MENU + XIN CHÀO (Góc phải, dưới Tin tức Khoa) -->
-            <div class="d-flex flex-column align-items-end gap-1">
-                <nav class="d-flex align-items-center gap-1 flex-wrap justify-content-end">
-                    <a href="<?= $baseUrl ?>/" class="nav-link nav-pill-active">
-                        <i class="bi bi-house-door-fill me-1"></i> Trang chủ
-                    </a>
-                    <?php if (!empty($categories)): ?>
-                        <?php foreach ($categories as $cat): ?>
-                            <a href="<?= $baseUrl ?>/category?slug=<?= urlencode($cat['slug']) ?>" class="nav-link nav-link-custom">
-                                <i class="bi bi-newspaper me-1"></i> <?= e($cat['name']) ?>
-                            </a>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </nav>
-
-                <?php if (!empty($currentUser) || !empty($currentRole)): ?>
-                    <?php
-                    $displayName = $currentUser['full_name']
-                        ?? $currentUser['username']
-                        ?? $_SESSION['full_name']
-                        ?? $_SESSION['username']
-                        ?? 'bạn';
-                    ?>
-                    <div class="small text-secondary fw-medium text-nowrap pe-2">
-                        Xin chào, <strong class="text-primary"><?= e($displayName) ?></strong>
-                    </div>
+            <nav class="d-flex align-items-center gap-1 flex-wrap justify-content-end">
+                <a href="<?= $baseUrl ?>/" class="nav-link nav-pill-active">
+                    <i class="bi bi-house-door-fill me-1"></i> Trang chủ
+                </a>
+                <?php if (!empty($categories)): ?>
+                    <?php foreach ($categories as $cat): ?>
+                        <a href="<?= $baseUrl ?>/category?slug=<?= urlencode($cat['slug']) ?>" class="nav-link nav-link-custom">
+                            <i class="bi bi-newspaper me-1"></i> <?= e($cat['name']) ?>
+                        </a>
+                    <?php endforeach; ?>
                 <?php endif; ?>
-            </div>
+            </nav>
+        </div>
 
-            <!-- TÌM KIẾM + CÁC NÚT CHỨC NĂNG -->
+        <!-- HÀNG 2: Tìm kiếm + Nút chức năng (Trái) | Xin chào (Phải, ngang hàng) -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div class="d-flex align-items-center gap-2 flex-wrap">
                 <form class="position-relative" method="GET" action="<?= $baseUrl ?>/search">
                     <input class="form-control form-control-sm search-rounded" type="search" name="q" placeholder="Tìm bài viết...">
@@ -94,6 +80,19 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                     </a>
                 <?php endif; ?>
             </div>
+
+            <?php if (!empty($currentUser) || !empty($currentRole)): ?>
+                <?php
+                $displayName = $currentUser['full_name']
+                    ?? $currentUser['username']
+                    ?? $_SESSION['full_name']
+                    ?? $_SESSION['username']
+                    ?? 'bạn';
+                ?>
+                <div class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 fw-normal text-nowrap">
+                    <i class="bi bi-person-check-fill me-1"></i> Xin chào, <strong class="fw-semibold"><?= e($displayName) ?></strong>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 </header>
