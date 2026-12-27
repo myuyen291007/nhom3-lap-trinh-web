@@ -4,6 +4,7 @@ require_once __DIR__ . '/../Models/Post.php';
 class PostController
 {
     private Post $postModel;
+    private PDO $pdo;
     private string $baseUrl = '/nhom3-lap-trinh-web/public';
 
     public function __construct(?PDO $pdo = null)
@@ -19,6 +20,7 @@ class PostController
             throw new RuntimeException('Không khởi tạo được kết nối PDO cho PostController.');
         }
 
+        $this->pdo = $pdo;
         $this->postModel = new Post($pdo);
         $this->ensureSessionAndCsrf();
     }
@@ -196,6 +198,51 @@ class PostController
         }
 
         $_SESSION['success'] = 'Đã xóa bài viết.';
+        $this->redirect('/posts');
+    }
+
+    public function approve(): void
+    {
+        $this->changeStatus('approved', 'Đã duyệt bài viết!');
+    }
+
+    public function reject(): void
+    {
+        $this->changeStatus('rejected', 'Đã từ chối bài viết!');
+    }
+
+    public function publish(): void
+    {
+        $this->changeStatus('published', 'Đã xuất bản bài viết!');
+    }
+
+    public function hide(): void
+    {
+        $this->changeStatus('hidden', 'Đã ẩn bài viết!');
+    }
+
+    private function changeStatus(string $status, string $message): void
+    {
+        $user = $this->requireAuth();
+        $role = strtolower(trim((string)($user['role'] ?? $_SESSION['role'] ?? '')));
+
+        if ($role !== 'admin') {
+            http_response_code(403);
+            exit('Bạn không có quyền thực hiện thao tác này.');
+        }
+
+        $this->verifyCsrf();
+
+        $id = (int)($_POST['id'] ?? 0);
+        if ($id > 0) {
+            $stmt = $this->pdo->prepare("UPDATE articles SET status = :status WHERE id = :id");
+            $stmt->execute([
+                ':status' => $status,
+                ':id'     => $id,
+            ]);
+            $_SESSION['success'] = $message;
+        }
+
         $this->redirect('/posts');
     }
 

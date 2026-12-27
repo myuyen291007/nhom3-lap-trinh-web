@@ -73,6 +73,11 @@ $router->post('/admin/comments/status',   fn() => $moderationController->updateS
 $router->post('/admin/comments/delete',   fn() => $moderationController->delete());
 $router->post('/admin/articles/moderate', fn() => $moderationController->moderateArticle());
 
+$router->post('/admin/posts/approve', [PostController::class, 'approve']);
+$router->post('/admin/posts/reject', [PostController::class, 'reject']);
+$router->post('/admin/posts/publish', [PostController::class, 'publish']);
+$router->post('/admin/posts/hide', [PostController::class, 'hide']);
+
 // --- THÔNG BÁO ---
 $router->get('/notifications', ['NotificationController', 'index']);
 $router->post('/notifications/read', ['NotificationController', 'markRead']);
