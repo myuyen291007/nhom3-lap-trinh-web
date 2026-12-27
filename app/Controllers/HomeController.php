@@ -64,8 +64,12 @@ class HomeController {
         require __DIR__ . '/../Views/public/category.php';
     }
 
-    // Trang chi tiết bài viết + danh sách tags
+    // Trang chi tiết bài viết + tags + lượt thích + bình luận
     public function detail(): void {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
         $slug = trim($_GET['slug'] ?? '');
         $categories = $this->categoryModel->getAll();
 
@@ -84,14 +88,52 @@ class HomeController {
             die('Không tìm thấy bài viết.');
         }
 
+        $articleId = (int)$post['id'];
+        $currentUserId = (int)($_SESSION['user']['id'] ?? $_SESSION['user_id'] ?? 0);
+
         // Lấy các thẻ (tags) của bài viết từ bảng article_tags
         $stmtTags = $this->pdo->prepare("
             SELECT t.* FROM tags t
             INNER JOIN article_tags at ON t.id = at.tag_id
             WHERE at.article_id = ?
         ");
-        $stmtTags->execute([$post['id']]);
+        $stmtTags->execute([$articleId]);
         $tags = $stmtTags->fetchAll(PDO::FETCH_ASSOC);
+
+        // 1. Đếm tổng lượt thích
+        $stmtLike = $this->pdo->prepare("SELECT COUNT(*) FROM article_likes WHERE article_id = ?");
+        $stmtLike->execute([$articleId]);
+        $likeCount = (int)$stmtLike->fetchColumn();
+
+        // 2. Kiểm tra user hiện tại đã thích chưa
+        $isLiked = false;
+        if ($currentUserId > 0) {
+            $stmtCheck = $this->pdo->prepare("SELECT 1 FROM article_likes WHERE article_id = ? AND user_id = ?");
+            $stmtCheck->execute([$articleId, $currentUserId]);
+            $isLiked = (bool)$stmtCheck->fetchColumn();
+        }
+
+        // 3. Lấy danh sách bình luận + tên người bình luận (dùng u.full_name)
+        $stmtCmt = $this->pdo->prepare("
+            SELECT c.*, u.full_name AS user_name
+            FROM comments c
+            JOIN users u ON u.id = c.user_id
+            WHERE c.article_id = ? AND c.status = 'approved'
+            ORDER BY c.created_at ASC
+        ");
+        $stmtCmt->execute([$articleId]);
+        $allComments = $stmtCmt->fetchAll(PDO::FETCH_ASSOC);
+
+        // 4. Gom nhóm bình luận cha & các trả lời con
+        $commentsTree = [];
+        $repliesMap = [];
+        foreach ($allComments as $c) {
+            if (empty($c['parent_id'])) {
+                $commentsTree[] = $c;
+            } else {
+                $repliesMap[(int)$c['parent_id']][] = $c;
+            }
+        }
 
         require __DIR__ . '/../Views/public/detail.php';
     }

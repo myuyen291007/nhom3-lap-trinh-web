@@ -96,6 +96,90 @@
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
+                <?php $baseUrl = '/nhom3-lap-trinh-web/public'; ?>
+
+<!-- Nút Thích bài viết -->
+<div class="d-flex align-items-center gap-3 my-4 pt-3 border-top">
+    <form action="<?= $baseUrl ?>/articles/like" method="POST" class="d-inline">
+        <input type="hidden" name="article_id" value="<?= (int)$post['id'] ?>">
+        <button type="submit" class="btn <?= !empty($isLiked) ? 'btn-danger' : 'btn-outline-danger' ?> rounded-pill px-3">
+            <i class="bi <?= !empty($isLiked) ? 'bi-heart-fill' : 'bi-heart' ?> me-1"></i>
+            <?= !empty($isLiked) ? 'Đã thích' : 'Thích' ?> (<?= (int)($likeCount ?? 0) ?>)
+        </button>
+    </form>
+    <a href="#comments" class="btn btn-outline-secondary rounded-pill px-3">
+        <i class="bi bi-chat-dots me-1"></i>
+        Bình luận (<?= count($allComments ?? []) ?>)
+    </a>
+</div>
+
+<!-- Khu vực Bình luận -->
+<section id="comments" class="bg-white p-4 rounded-4 shadow-sm mt-4">
+    <h5 class="fw-bold mb-3"><i class="bi bi-chat-left-text me-2 text-primary"></i>Bình luận</h5>
+
+    <?php if (!empty($_SESSION['user']) || !empty($_SESSION['user_id'])): ?>
+        <form action="<?= $baseUrl ?>/articles/comment" method="POST" class="mb-4">
+            <input type="hidden" name="article_id" value="<?= (int)$post['id'] ?>">
+            <textarea name="content" rows="3" class="form-control rounded-3 mb-2" placeholder="Viết bình luận của bạn..." required></textarea>
+            <button type="submit" class="btn btn-primary rounded-pill px-4">
+                <i class="bi bi-send me-1"></i>Gửi bình luận
+            </button>
+        </form>
+    <?php else: ?>
+        <div class="alert alert-light border rounded-3 mb-4">
+            Vui lòng <a href="<?= $baseUrl ?>/login" class="fw-semibold">đăng nhập</a> để thích và bình luận bài viết.
+        </div>
+    <?php endif; ?>
+
+    <!-- Danh sách bình luận cha & con -->
+    <?php if (empty($commentsTree)): ?>
+        <p class="text-muted fst-italic mb-0">Chưa có bình luận nào. Hãy là người đầu tiên bình luận!</p>
+    <?php else: ?>
+        <div class="d-flex flex-column gap-3">
+            <?php foreach ($commentsTree as $cmt): ?>
+                <?php $cmtId = (int)$cmt['id']; ?>
+                <div class="bg-light border rounded-3 p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong class="text-dark"><?= e($cmt['user_name']) ?></strong>
+                        <small class="text-muted"><?= date('d/m/Y H:i', strtotime($cmt['created_at'])) ?></small>
+                    </div>
+                    <p class="mb-2"><?= nl2br(e($cmt['content'])) ?></p>
+
+                    <?php if (!empty($_SESSION['user']) || !empty($_SESSION['user_id'])): ?>
+                        <button class="btn btn-sm btn-link text-decoration-none p-0" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#reply-form-<?= $cmtId ?>">
+                            <i class="bi bi-reply me-1"></i>Trả lời
+                        </button>
+                        <div class="collapse mt-2" id="reply-form-<?= $cmtId ?>">
+                            <form action="<?= $baseUrl ?>/articles/comment" method="POST">
+                                <input type="hidden" name="article_id" value="<?= (int)$post['id'] ?>">
+                                <input type="hidden" name="parent_id" value="<?= $cmtId ?>">
+                                <textarea name="content" rows="2" class="form-control form-control-sm rounded-3 mb-2"
+                                          placeholder="Trả lời <?= e($cmt['user_name']) ?>..." required></textarea>
+                                <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Gửi trả lời</button>
+                            </form>
+                        </div>
+                    <?php endif; ?>
+
+                    <!-- Các bình luận trả lời (con) -->
+                    <?php if (!empty($repliesMap[$cmtId])): ?>
+                        <div class="mt-3 ms-4 ps-3 border-start border-primary-subtle d-flex flex-column gap-2">
+                            <?php foreach ($repliesMap[$cmtId] as $reply): ?>
+                                <div class="bg-white border rounded-3 p-2 px-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="small text-dark"><?= e($reply['user_name']) ?></strong>
+                                        <small class="text-muted" style="font-size: 0.75rem;"><?= date('d/m/Y H:i', strtotime($reply['created_at'])) ?></small>
+                                    </div>
+                                    <div class="small"><?= nl2br(e($reply['content'])) ?></div>
+                                    </div>
+                                     <?php endforeach; ?>
+                                </div>
+                                <?php endif; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </section>
             </article>
         </div>
 
@@ -131,6 +215,6 @@
         </div>
     </div>
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

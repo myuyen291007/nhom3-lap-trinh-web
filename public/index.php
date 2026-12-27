@@ -64,6 +64,7 @@ $router->post('/admin/tags/delete', ['TagController', 'delete']);
 // --- KIỂM DUYỆT BÀI VIẾT & BÌNH LUẬN ---
 require_once __DIR__ . '/../app/Models/CommentModel.php';
 require_once __DIR__ . '/../app/Controllers/ModerationController.php';
+require_once __DIR__ . '/../app/Controllers/InteractionController.php';
 $commentModel = new CommentModel($pdo);
 $moderationController = new ModerationController($commentModel);
 
@@ -78,9 +79,12 @@ $router->post('/admin/posts/reject', [PostController::class, 'reject']);
 $router->post('/admin/posts/publish', [PostController::class, 'publish']);
 $router->post('/admin/posts/hide', [PostController::class, 'hide']);
 
-// --- THÔNG BÁO ---
+$router->post('/articles/like', [InteractionController::class, 'toggleLike']);
+$router->post('/articles/comment', [InteractionController::class, 'storeComment']);
+
 $router->get('/notifications', ['NotificationController', 'index']);
 $router->post('/notifications/read', ['NotificationController', 'markRead']);
 $router->post('/notifications/read-all', ['NotificationController', 'markAllRead']);
+
 
 $router->dispatch();
