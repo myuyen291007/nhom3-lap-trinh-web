@@ -1,20 +1,20 @@
 <?php
 class Router {
-    private $routes = [];
+    private array $routes = [];
 
-    public function get($path, $callback) {
+    public function get(string $path, $callback): void {
         $this->routes['GET'][$this->normalize($path)] = $callback;
     }
 
-    public function post($path, $callback) {
+    public function post(string $path, $callback): void {
         $this->routes['POST'][$this->normalize($path)] = $callback;
     }
 
-    private function normalize($path) {
+    private function normalize(string $path): string {
         return '/' . trim($path, '/');
     }
 
-    public function dispatch() {
+    public function dispatch(): void {
         $method = $_SERVER['REQUEST_METHOD'];
         $url = isset($_GET['url']) ? $this->normalize($_GET['url']) : '/';
 
@@ -22,7 +22,7 @@ class Router {
             $callback = $this->routes[$method][$url];
             if (is_array($callback)) {
                 [$controllerName, $action] = $callback;
-                require_once __DIR__ . "/../controllers/$controllerName.php";
+                require_once __DIR__ . "/../Controllers/$controllerName.php";
                 $controller = new $controllerName();
                 $controller->$action();
                 return;

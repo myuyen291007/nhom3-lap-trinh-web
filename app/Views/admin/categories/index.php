@@ -93,11 +93,13 @@
                                                class="btn btn-sm btn-warning rounded-pill px-3 me-1">
                                                 <i class="bi bi-pencil-square me-1"></i>Sửa
                                             </a>
-                                            <a href="/nhom3-lap-trinh-web/public/admin/categories/delete?id=<?= $cat['id'] ?>"
-                                               onclick="return confirm('Bạn có chắc muốn xóa danh mục này?')"
-                                               class="btn btn-sm btn-danger rounded-pill px-3">
-                                                <i class="bi bi-trash me-1"></i>Xóa
-                                            </a>
+                                            <form action="/nhom3-lap-trinh-web/public/admin/categories/delete" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này?');">
+                                                <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
+                                                <input type="hidden" name="id" value="<?= (int)$cat['id'] ?>">
+                                                <button type="submit" class="btn btn-sm btn-danger rounded-pill px-3">
+                                                 <i class="bi bi-trash me-1"></i>Xóa
+                                                 </button>
+                                            </form>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

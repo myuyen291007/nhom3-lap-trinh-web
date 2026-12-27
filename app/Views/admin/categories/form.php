@@ -92,6 +92,7 @@ $actionUrl = $isEdit
                             Hủy
                         </a>
                     </div>
+                    <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                 </form>
             </div>
         </div>

@@ -67,7 +67,7 @@
                                 <th class="rounded-start-3" style="width: 60px;">ID</th>
                                 <th>Tên thẻ</th>
                                 <th>Slug</th>
-                                <th class="text-end rounded-end-3" style="width: 150px;">Hành động</th>
+                                <th class="text-end rounded-end-3" style="width: 180px;">Hành động</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -78,9 +78,9 @@
                                     </td>
                                 </tr>
                             <?php else: ?>
-                                <?php foreach ($tags as$tag): ?>
+                                <?php foreach ($tags as $tag): ?>
                                     <tr>
-                                        <td class="fw-semibold text-secondary"><?= $tag['id'] ?></td>
+                                        <td class="fw-semibold text-secondary"><?= (int)$tag['id'] ?></td>
                                         <td class="fw-bold text-dark">#<?= e($tag['name']) ?></td>
                                         <td>
                                             <span class="badge bg-light text-primary border rounded-pill px-2 py-1">
@@ -88,15 +88,17 @@
                                             </span>
                                         </td>
                                         <td class="text-end text-nowrap">
-                                            <a href="/nhom3-lap-trinh-web/public/admin/tags/edit?id=<?= $tag['id'] ?>"
+                                            <a href="/nhom3-lap-trinh-web/public/admin/tags/edit?id=<?= (int)$tag['id'] ?>"
                                                class="btn btn-sm btn-warning rounded-pill px-3 me-1">
                                                 <i class="bi bi-pencil-square me-1"></i>Sửa
                                             </a>
-                                            <a href="/nhom3-lap-trinh-web/public/admin/tags/delete?id=<?= $tag['id'] ?>"
-                                               onclick="return confirm('Bạn có chắc muốn xóa thẻ này?')"
-                                               class="btn btn-sm btn-danger rounded-pill px-3">
-                                                <i class="bi bi-trash me-1"></i>Xóa
-                                            </a>
+                                            <form action="/nhom3-lap-trinh-web/public/admin/tags/delete" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa thẻ này?');">
+                                                <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
+                                                <input type="hidden" name="id" value="<?= (int)$tag['id'] ?>">
+                                                <button type="submit" class="btn btn-sm btn-danger rounded-pill px-3">
+                                                    <i class="bi bi-trash me-1"></i>Xóa
+                                                </button>
+                                            </form>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -143,3 +145,9 @@
             <div class="small"><i class="bi bi-geo-alt me-1"></i> Trường Đại học Thủ đô Hà Nội (HNMU)</div>
             <div class="small text-white-50">© 2026 Tin Tức Nhóm 3. All rights reserved.</div>
         </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

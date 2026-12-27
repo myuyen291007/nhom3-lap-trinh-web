@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>Đăng nhập</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="container mt-5" style="max-width: 450px;">
@@ -25,7 +26,12 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Mật khẩu</label>
-                    <input type="password" name="password" class="form-control" required>
+                    <div class="input-group">
+                    <input type="password" class="form-control" id="loginPassword" name="password" required placeholder="Nhập mật khẩu">
+                     <button class="btn btn-outline-secondary" type="button" id="togglePassword" title="Hiện/Ẩn mật khẩu">
+                        <i class="bi bi-eye" id="togglePasswordIcon"></i>
+                    </button>
+                    </div>
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
             </form>
@@ -33,5 +39,19 @@
         </div>
     </div>
 </div>
+<script>
+const togglePassword = document.getElementById('togglePassword');
+const passwordInput = document.getElementById('loginPassword');
+const toggleIcon = document.getElementById('togglePasswordIcon');
+
+if (togglePassword && passwordInput && toggleIcon) {
+    togglePassword.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.classList.toggle('bi-eye', !isPassword);
+        toggleIcon.classList.toggle('bi-eye-slash', isPassword);
+    });
+}
+</script>
 </body>
 </html>

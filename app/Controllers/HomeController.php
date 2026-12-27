@@ -31,7 +31,7 @@ class HomeController {
 
         // 1 bài làm Banner Hero & 3 bài làm khung Tin nổi bật bên phải
         $featuredPost = $posts[0] ?? null;
-        $hotPosts = array_slice($posts, 0, 3);
+        $featuredPosts = array_slice($posts, 0, 3);
 
         require __DIR__ . '/../Views/public/home.php';
     }

@@ -21,6 +21,7 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
 <header class="site-header sticky-top shadow-sm">
     <div class="container py-2">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <!-- LOGO -->
             <a href="<?= $baseUrl ?>/" class="d-flex align-items-center gap-2 text-decoration-none">
                 <span class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;">
                     <i class="bi bi-book-half fs-4"></i>
@@ -31,19 +32,36 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                 </div>
             </a>
 
-            <nav class="d-flex align-items-center gap-1 flex-wrap">
-                <a href="<?= $baseUrl ?>/" class="nav-link nav-pill-active">
-                    <i class="bi bi-house-door-fill me-1"></i> Trang chủ
-                </a>
-                <?php if (!empty($categories)): ?>
-                    <?php foreach ($categories as $cat): ?>
-                        <a href="<?= $baseUrl ?>/category?slug=<?= urlencode($cat['slug']) ?>" class="nav-link nav-link-custom">
-                            <i class="bi bi-newspaper me-1"></i> <?= e($cat['name']) ?>
-                        </a>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </nav>
+            <!-- MENU + XIN CHÀO (Góc phải, dưới Tin tức Khoa) -->
+            <div class="d-flex flex-column align-items-end gap-1">
+                <nav class="d-flex align-items-center gap-1 flex-wrap justify-content-end">
+                    <a href="<?= $baseUrl ?>/" class="nav-link nav-pill-active">
+                        <i class="bi bi-house-door-fill me-1"></i> Trang chủ
+                    </a>
+                    <?php if (!empty($categories)): ?>
+                        <?php foreach ($categories as $cat): ?>
+                            <a href="<?= $baseUrl ?>/category?slug=<?= urlencode($cat['slug']) ?>" class="nav-link nav-link-custom">
+                                <i class="bi bi-newspaper me-1"></i> <?= e($cat['name']) ?>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </nav>
 
+                <?php if (!empty($currentUser) || !empty($currentRole)): ?>
+                    <?php
+                    $displayName = $currentUser['full_name']
+                        ?? $currentUser['username']
+                        ?? $_SESSION['full_name']
+                        ?? $_SESSION['username']
+                        ?? 'bạn';
+                    ?>
+                    <div class="small text-secondary fw-medium text-nowrap pe-2">
+                        Xin chào, <strong class="text-primary"><?= e($displayName) ?></strong>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <!-- TÌM KIẾM + CÁC NÚT CHỨC NĂNG -->
             <div class="d-flex align-items-center gap-2 flex-wrap">
                 <form class="position-relative" method="GET" action="<?= $baseUrl ?>/search">
                     <input class="form-control form-control-sm search-rounded" type="search" name="q" placeholder="Tìm bài viết...">
@@ -52,20 +70,26 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
 
                 <?php if (!empty($currentUser) || !empty($currentRole)): ?>
                     <?php if (in_array($currentRole, ['admin', 'editor', 'author'], true)): ?>
-                        <a href="<?= $baseUrl ?>/posts" class="btn btn-outline-primary rounded-pill px-3 text-nowrap">
+                        <a href="<?= $baseUrl ?>/posts" class="btn btn-outline-primary rounded-pill btn-sm px-3 text-nowrap">
                             <i class="bi bi-file-earmark-text me-1"></i> Bài viết
                         </a>
                     <?php endif; ?>
                     <?php if ($currentRole === 'admin'): ?>
-                        <a href="<?= $baseUrl ?>/admin/categories" class="btn btn-outline-primary rounded-pill px-3 text-nowrap">
+                        <a href="<?= $baseUrl ?>/admin/categories" class="btn btn-outline-primary rounded-pill btn-sm px-3 text-nowrap">
                             <i class="bi bi-speedometer2 me-1"></i> Quản trị
                         </a>
                     <?php endif; ?>
-                    <a href="<?= $baseUrl ?>/logout" class="btn btn-login-pill text-nowrap">
+                    <a href="<?= $baseUrl ?>/notifications" class="btn btn-outline-primary rounded-pill btn-sm px-3 text-nowrap">
+                        <i class="bi bi-bell me-1"></i> Thông báo
+                    </a>
+                    <a href="<?= $baseUrl ?>/profile" class="btn btn-outline-secondary rounded-pill btn-sm px-3 text-nowrap">
+                        <i class="bi bi-person-circle me-1"></i> Hồ sơ
+                    </a>
+                    <a href="<?= $baseUrl ?>/logout" class="btn btn-login-pill btn-sm text-nowrap">
                         <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
                     </a>
                 <?php else: ?>
-                    <a href="<?= $baseUrl ?>/login" class="btn btn-login-pill text-nowrap">
+                    <a href="<?= $baseUrl ?>/login" class="btn btn-login-pill btn-sm text-nowrap">
                         <i class="bi bi-person me-1"></i> Đăng nhập
                     </a>
                 <?php endif; ?>
@@ -84,10 +108,12 @@ $baseUrl = '/nhom3-lap-trinh-web/public';
                     </span>
                     <h1 class="hero-title">Tuổi trẻ HNMU -<br>Tiên phong, sáng tạo, hội nhập</h1>
                     <p class="hero-subtitle">Cùng nhìn lại những hoạt động nổi bật của sinh viên HNMU trong năm học vừa qua!</p>
-                    <a href="<?= (!empty($currentUser) || !empty($currentRole)) ? ($baseUrl . '/posts') : ($baseUrl . '/login') ?>"
-                       class="btn btn-light text-primary fw-semibold rounded-pill px-4 py-2">
-                        Đăng bài ngay <i class="bi bi-arrow-right ms-1"></i>
-                    </a>
+                    <?php if (in_array($currentRole, ['admin', 'editor', 'author'], true)): ?>
+                        <a href="<?= $baseUrl ?>/posts/create"
+                           class="btn btn-light text-primary fw-semibold rounded-pill px-4 py-2">
+                            Đăng bài ngay <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    <?php endif; ?>
                 </div>
             </section>
 
